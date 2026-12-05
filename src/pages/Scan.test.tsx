@@ -118,11 +118,28 @@ describe("scan page", () => {
   });
 
   describe("a link that is not a GitHub project", () => {
-    it("says what a link should look like, scans nothing, and tells the owner only the website's name", () => {
+    it("says how to get the code out of that tool, scans nothing, and tells the owner only the website's name", () => {
       check("https://my-secret-app.lovable.app/preview?token=abc");
-      expect(screen.getByText(/doesn't look like a GitHub link. It should look like github.com\/your-name\/your-app/)).toBeTruthy();
+      expect(screen.getByRole("alert").textContent).toContain("That's a Lovable address, not your app's code");
+      expect(screen.getByRole("alert").textContent).toContain("More → Developer → Git → GitHub");
+      expect(screen.getByRole("alert").textContent).toContain("Publishing later needs the code on GitHub");
       expect(mock.scanFromUrl).not.toHaveBeenCalled();
       expect(mock.reported).toEqual(["lovable.app"]);
+    });
+
+    it("keeps the steps on screen while the person switches to uploading a file, and drops them when they type again", () => {
+      check("https://idea.openai.chatgpt.site");
+      fireEvent.click(screen.getByRole("button", { name: "I have a file" }));
+      expect(screen.getByRole("alert").textContent).toContain("ChatGPT");
+      fireEvent.click(screen.getByRole("button", { name: "I have a link" }));
+      fireEvent.change(field(), { target: { value: "github.com/acme/app" } });
+      expect(screen.queryByRole("alert")).toBeNull();
+    });
+
+    it("says what a link should look like for a GitHub page that is not an app", () => {
+      check("https://github.com/acme");
+      expect(screen.getByText(/doesn't look like a GitHub link. It should look like github.com\/your-name\/your-app/)).toBeTruthy();
+      expect(screen.queryByRole("alert")).toBeNull();
     });
 
     it("does the same when the link came from the landing page", () => {
@@ -140,7 +157,7 @@ describe("scan page", () => {
       mock.counting = false;
       check("https://replit.com/@someone/app");
       expect(mock.reported).toEqual([]);
-      expect(screen.getByText(/doesn't look like a GitHub link/)).toBeTruthy();
+      expect(screen.getByText(/That's a Replit address/)).toBeTruthy();
       cleanup();
       mock.counting = true;
       mock.isAdmin = true;

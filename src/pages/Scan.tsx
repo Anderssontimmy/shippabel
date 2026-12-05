@@ -10,6 +10,7 @@ import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { trackEvent } from "@/lib/analytics";
 import { needsGitHubAccess } from "@/lib/scanErrors";
 import { parseGitHubLink } from "@/lib/githubLink";
+import { codeHelp, type CodeHelp } from "@/lib/codeHelp";
 import { sendRejectedLink, shouldCount } from "@/lib/pageViews";
 
 export const Scan = () => {
@@ -30,6 +31,9 @@ export const Scan = () => {
   const [repoUrl, setRepoUrl] = useState(arrival.current.url);
   const [file, setFile] = useState<File | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
+  // Steps for getting the code out, when what was pasted is not it. They stay while the person switches to
+  // uploading a file, because some of the steps end there.
+  const [help, setHelp] = useState<CodeHelp | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
 
@@ -49,6 +53,7 @@ export const Scan = () => {
 
   const scanUrl = async (url: string) => {
     setValidationError(null);
+    setHelp(null);
     if (!url) {
       setValidationError("Paste the link to your app above first.");
       return;
@@ -58,7 +63,9 @@ export const Scan = () => {
       // So we can see what people paste instead (only the website's name, never the link) and make that work.
       const counted = shouldCount({ hostname: window.location.hostname, pathname: "/scan", doNotTrack: navigator.doNotTrack === "1", isAdmin: user?.app_metadata?.is_admin === true });
       if (counted) sendRejectedLink(link.site);
-      setValidationError("That doesn't look like a GitHub link. It should look like github.com/your-name/your-app");
+      const steps = codeHelp(link.site);
+      if (steps) setHelp(steps);
+      else setValidationError("That doesn't look like a GitHub link. It should look like github.com/your-name/your-app");
       return;
     }
     const projectId = await scanFromUrl(link.url);
@@ -78,6 +85,7 @@ export const Scan = () => {
 
   const handleScan = async () => {
     setValidationError(null);
+    setHelp(null);
 
     if (mode === "url") {
       await scanUrl(repoUrl.trim());
@@ -179,7 +187,7 @@ export const Scan = () => {
               type="text"
               inputMode="url"
               value={repoUrl}
-              onChange={(e) => { setRepoUrl(e.target.value); setValidationError(null); }}
+              onChange={(e) => { setRepoUrl(e.target.value); setValidationError(null); setHelp(null); }}
               placeholder="https://github.com/your-name/your-app"
               disabled={scanning}
               className="w-full rounded-lg bg-surface-50 border border-surface-200 px-4 py-3 text-sm text-surface-900 placeholder:text-surface-500 focus:border-surface-400 focus:ring-1 focus:ring-surface-400 transition-colors disabled:opacity-50"
@@ -257,6 +265,17 @@ export const Scan = () => {
           </div>
         )}
       </Card>
+
+      {/* How to get the code out */}
+      {help && (
+        <div role="alert" className="rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 mb-6 text-sm text-amber-900">
+          <p className="font-semibold">{help.title}</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {help.steps.map((step) => <li key={step}>{step}</li>)}
+          </ul>
+          <p className="mt-2">The free check takes a GitHub link or a zip. Publishing later needs the code on GitHub.</p>
+        </div>
+      )}
 
       {/* Error */}
       {error && (
