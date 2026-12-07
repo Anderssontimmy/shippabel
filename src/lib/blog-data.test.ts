@@ -57,30 +57,41 @@ describe("the guides' data", () => {
       [/\$\s?500\s*[-–]\s*\$?\s?2,?000/, "an unsourced price for hiring a developer"],
       [/React,\s*Next\.js,?\s*(and\s*)?Vue/i, "automatic wrapping of Next.js or Vue apps"],
       [/2\s*[-–]\s*5 days/, "an unsourced manual-publishing time"],
+      [/Studies show/i, "a study nobody can look up"],
+      [/score \d+\s*[-–]\s*\d+\/100|issues we find/i, "statistics we have not collected"],
+      [/in 24 hours|few hours to a few days|approved within hours/i, "a launch time Google does not promise"],
+      [/resubmissions clear quickly/i, "an outcome nobody can promise"],
+      [/hosts (it|the policy) for you/i, "a hosted privacy policy that does not display as a web page"],
+      [/submits? (it |your app )?to Google Play/i, "a public submission: Shippabel uploads to the internal testing track"],
     ];
-    for (const post of blogPosts) for (const [pattern, what] of banned) expect(post.content, `${post.slug}: ${what}`).not.toMatch(pattern);
+    for (const post of blogPosts) {
+      const text = `${post.title}\n${post.excerpt}\n${post.content}`;
+      for (const [pattern, what] of banned) expect(text, `${post.slug}: ${what}`).not.toMatch(pattern);
+    }
   });
 
-  it("tells every guide that promises a quick launch about Google's 12-tester rule, with a link to the guide that explains it", () => {
-    for (const post of blogPosts.filter((p) => /Google usually reviews/.test(p.content))) {
+  it("tells every guide about publishing an app from an AI tool about Google's 12-tester rule, with a link", () => {
+    for (const post of blogPosts.filter((p) => /^publish-|^vibe-/.test(p.slug))) {
       expect(post.content, post.slug).toContain("https://shippabel.com/blog/google-play-12-testers-rule");
     }
   });
 
-  it("cites Google or Apple for the facts the new guides lean on", () => {
-    for (const slug of [
-      "google-play-12-testers-rule", "how-much-does-it-cost-to-publish-an-app", "google-play-developer-account-setup",
-      "how-long-does-google-play-review-take", "apk-vs-aab-google-play", "google-play-testing-tracks-explained",
-      "google-play-data-safety-form", "pwa-or-google-play-app",
-    ]) {
+  it("says plainly that TanStack Start apps cannot be wrapped yet, in the guides for the tools that make them", () => {
+    for (const slug of ["publish-lovable-app", "publish-base44-app"]) {
       const post = blogPosts.find((p) => p.slug === slug)!;
-      expect(post.content, slug).toMatch(/<h2>Sources<\/h2>/);
-      expect(post.content, slug).toMatch(/href="https:\/\/(support\.google\.com|developer\.apple\.com|developer\.android\.com|developer\.chrome\.com)/);
+      expect(post.content, slug).toMatch(/TanStack Start[^.]*cannot wrap|cannot wrap[^.]*TanStack Start/);
     }
   });
 
-  it("opens each guide published since November with the short answer, so a reader or an AI assistant gets it from the first sentence", () => {
-    for (const post of blogPosts.filter((p) => p.date >= "2026-11-02")) {
+  it("cites Google or Apple at the end of every guide", () => {
+    for (const post of blogPosts) {
+      const sources = post.content.split("<h2>Sources</h2>")[1] ?? "";
+      expect(sources, post.slug).toMatch(/href="https:\/\/(support\.google\.com|developer\.apple\.com|developer\.android\.com|developer\.chrome\.com)/);
+    }
+  });
+
+  it("opens each guide with the short answer, so a reader or an AI assistant gets it from the first sentence", () => {
+    for (const post of blogPosts) {
       expect(post.content.trim(), post.slug).toMatch(/^<p><strong>The short answer:<\/strong>/);
     }
   });

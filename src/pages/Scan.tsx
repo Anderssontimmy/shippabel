@@ -11,6 +11,7 @@ import { trackEvent } from "@/lib/analytics";
 import { needsGitHubAccess } from "@/lib/scanErrors";
 import { parseGitHubLink } from "@/lib/githubLink";
 import { codeHelp, type CodeHelp } from "@/lib/codeHelp";
+import { scanCopy } from "@/lib/pageCopy";
 import { sendRejectedLink, shouldCount } from "@/lib/pageViews";
 import { PageBand } from "@/components/PageBand";
 import { bandTitle } from "@/components/ui/styles";
@@ -117,9 +118,9 @@ export const Scan = () => {
   return (
     <>
     <PageBand width="max-w-2xl" className="pb-10 text-center sm:pb-12">
-      <h1 className={bandTitle}>Is your app ready for the store?</h1>
+      <h1 className={bandTitle}>{scanCopy.headline}</h1>
       <p className="mt-3 text-lg">
-        Let's find out. It takes 30 seconds and it's completely free.
+        {scanCopy.intro}
       </p>
     </PageBand>
 
@@ -196,7 +197,7 @@ export const Scan = () => {
               className="w-full rounded-lg bg-white border border-surface-300 px-4 py-3 text-base text-surface-900 placeholder:text-surface-500 focus:border-primary-600 focus:ring-1 focus:ring-primary-600 transition-colors disabled:opacity-50"
             />
             <p className="mt-2 text-sm text-surface-500">
-              The free check only reads your code. Nothing in your repository is changed.
+              {scanCopy.readOnly}
             </p>
             <p className="mt-1 text-sm text-surface-500">
               {hasGitHub ? (
@@ -342,22 +343,15 @@ export const Scan = () => {
       {/* What we look at */}
       <div className="mt-16">
         <h2 className="text-center text-sm font-medium text-surface-500 mb-8">
-          Here's what we look at
+          {scanCopy.checksTitle}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {[
-            { text: "Does your app have an icon?", detail: "Google Play requires one" },
-            { text: "Is there a loading screen?", detail: "Makes your app look polished" },
-            { text: "Are your app's settings correct?", detail: "Name, version, permissions" },
-            { text: "Are any passwords exposed?", detail: "We catch hidden security risks" },
-            { text: "Is there a privacy policy?", detail: "Required by Google Play" },
-            { text: "Is your app ready to build?", detail: "We check the full setup" },
-          ].map((item) => (
-            <div key={item.text} className="flex items-start gap-2.5 rounded-xl bg-white border border-surface-200 px-4 py-3.5">
+          {scanCopy.checks.map((item) => (
+            <div key={item.question} className="flex items-start gap-2.5 rounded-xl bg-white border border-surface-200 px-4 py-3.5">
               <CheckCircle2 className="h-4 w-4 text-primary-600 mt-0.5 shrink-0" />
               <div>
-                <p className="text-sm text-surface-700">{item.text}</p>
-                <p className="text-xs text-surface-500">{item.detail}</p>
+                <p className="text-sm text-surface-700">{item.question}</p>
+                <p className="text-xs text-surface-500">{item.why}</p>
               </div>
             </div>
           ))}
@@ -367,7 +361,7 @@ export const Scan = () => {
       {/* Reassurance */}
       <div className="mt-12 text-center">
         <p className="text-sm text-surface-500">
-          Your code is analyzed, not shared. If you upload a zip, we keep it in private storage so we can write your store page.
+          {scanCopy.storage}
         </p>
       </div>
     </div>

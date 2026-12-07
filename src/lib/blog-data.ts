@@ -14,6 +14,56 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "publish-google-ai-studio-app-to-google-play",
+    title: "How to publish a Google AI Studio app to Google Play",
+    excerpt: "An AI Studio web app can be wrapped for Android, but the Gemini key must not travel inside the app. How to check yours and what to change first.",
+    category: "Guide",
+    readTime: "5 min read",
+    date: "2026-12-07",
+    updated: "2026-12-07",
+    related: ["turn-a-web-app-into-an-android-app", "vibe-coding-publish-app", "google-play-12-testers-rule"],
+    content: `
+<p><strong>The short answer:</strong> you can download your app as a zip file or sync it to GitHub, and a React app made with Vite can be wrapped as an Android app. The catch is Gemini. If your app uses it, move those calls to a small server first. Otherwise the AI features will not work in the Android app, or your key travels inside it where others can read it.</p>
+
+<h2>How do I get my code out of AI Studio?</h2>
+
+<p>Google's documentation gives two ways: export the code as a zip file, or open the GitHub tab in Settings, connect a repository and sync. Choose GitHub if you want Shippabel to build the app.</p>
+
+<h2>What happens to the Gemini key?</h2>
+
+<p>Inside AI Studio, web apps keep the key on the server side, so it is never part of the code your visitors get. An Android app has no server of its own. And Google says that if you run a downloaded project somewhere else, you have to set GEMINI_API_KEY there yourself.</p>
+
+<p>Some exported projects instead copy the key straight into the screens. We looked at six public AI Studio projects on GitHub in December 2026. All six were React projects built with Vite, and all six had a line in vite.config.ts that copies the Gemini key into the code that runs on the user's device. Six projects is a small sample, but check yours.</p>
+
+<h2>How do I check my project?</h2>
+
+<p>Open the file vite.config.ts and search for GEMINI_API_KEY. If it appears inside a part called "define", the key is copied into your app when it is built.</p>
+
+<h2>How do I fix it?</h2>
+
+<p>Copy this into your AI tool:</p>
+
+<pre><code>Move every call to the Gemini API into a small server that I can host. The app should call that server at its full public address, and the API key must exist only on the server. Remove GEMINI_API_KEY from vite.config.ts and from every file the app ships with. Add a limit so that one person cannot use up my quota.</code></pre>
+
+<p>Put the server online, point the app at its address, and try the AI features before you go on.</p>
+
+<h2>Then publish</h2>
+
+<p>Run the <a href="https://shippabel.com/scan">free check</a>. Shippabel can wrap the app when index.html and package.json are at the top of the project and the build script runs vite build. It then builds a signed app and uploads it to the internal testing track in your Play Console. The check does not test your AI features, so try them there on a real phone.</p>
+
+<p>A new personal developer account has to run a <a href="https://shippabel.com/blog/google-play-12-testers-rule">closed test with 12 testers for 14 days</a> before the app can be public.</p>
+
+<h2>Sources</h2>
+
+<ul>
+<li><a href="https://aistudio.google.com/docs/aistudio-build-mode" target="_blank" rel="noopener noreferrer">Google AI Studio: Build mode</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">Google Play Console Help: testing requirements for new personal developer accounts</a></li>
+</ul>
+
+<p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
+`,
+  },
+  {
     slug: "how-long-does-google-play-review-take",
     title: "How long does Google Play app review take? (2026)",
     excerpt: "Plan for up to seven days, and longer in exceptional cases. What Google says, how to see your status, and what to do if your app is rejected.",
@@ -98,7 +148,7 @@ export const blogPosts: BlogPost[] = [
 
 <table>
 <thead>
-<tr><th></th><th>AAB</th><th>APK</th></tr>
+<tr><td></td><th>AAB</th><th>APK</th></tr>
 </thead>
 <tbody>
 <tr><td>The file ends in</td><td>.aab</td><td>.apk</td></tr>
@@ -423,7 +473,7 @@ export const blogPosts: BlogPost[] = [
 
 <table>
 <thead>
-<tr><th></th><th>Google Play</th><th>Apple App Store</th></tr>
+<tr><td></td><th>Google Play</th><th>Apple App Store</th></tr>
 </thead>
 <tbody>
 <tr><td>Account fee</td><td>$25</td><td>$99</td></tr>
@@ -611,7 +661,7 @@ export const blogPosts: BlogPost[] = [
     category: "Guide",
     readTime: "6 min read",
     date: "2026-11-02",
-    updated: "2026-11-02",
+    updated: "2026-12-07",
     related: ["turn-a-web-app-into-an-android-app", "publish-lovable-app", "google-play-12-testers-rule"],
     content: `
 <p><strong>The short answer:</strong> v0 by Vercel creates Next.js projects, and Google Play needs an Android app, so you need two changes first. Turn your project into a static export, and add a Capacitor setup that packages it as an Android app. You can ask your AI tool to do both. Then run the free Shippabel check and continue from there.</p>
@@ -622,7 +672,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Step 1: put your project on GitHub</h2>
 
-<p>Connect your v0 project to a GitHub repository. Shippabel reads your app from GitHub, or from a zip file if you prefer. If your tool cannot push to GitHub, download the code and upload it yourself.</p>
+<p>In v0, open the project menu, then Settings, then GitHub. Select Connect, choose where the repository should live, name it and select Create Repository. v0 makes a private repository and sends your code there. The free check also accepts a zip file, but building your app needs GitHub.</p>
 
 <h2>Step 2: make it a static export</h2>
 
@@ -640,7 +690,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Step 4: run the free check</h2>
 
-<p>Paste your GitHub link into the Shippabel check. It tells you in plain words what Google would reject and how to fix it. If something from steps 2 or 3 is missing, it says so.</p>
+<p>Paste your GitHub link into the Shippabel check. It tells you in plain words what is in the way and how to fix it.</p>
 
 <h2>Step 5: set up your developer account</h2>
 
@@ -648,7 +698,16 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Step 6: store page, build and publish</h2>
 
-<p>After the check, Shippabel fixes what it can, writes your store page, frames your screenshots, builds your app and uploads it to Google Play.</p>
+<p>After the check, Shippabel fixes what it can, writes your store page, frames your screenshots, builds your app and uploads it to the internal testing track in your Play Console.</p>
+
+<h2>Sources</h2>
+
+<ul>
+<li><a href="https://nextjs.org/docs/app/guides/static-exports" target="_blank" rel="noopener noreferrer">Next.js: static exports</a></li>
+<li><a href="https://capacitorjs.com/docs/getting-started" target="_blank" rel="noopener noreferrer">Capacitor: getting started</a></li>
+<li><a href="https://v0.app/docs/github" target="_blank" rel="noopener noreferrer">v0 Documentation: GitHub</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">Google Play Console Help: testing requirements for new personal developer accounts</a></li>
+</ul>
 
 <p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
 `,
@@ -660,7 +719,7 @@ export const blogPosts: BlogPost[] = [
     category: "Guide",
     readTime: "6 min read",
     date: "2026-11-02",
-    updated: "2026-11-02",
+    updated: "2026-12-07",
     related: ["turn-a-web-app-into-an-android-app", "publish-chatgpt-built-app", "google-play-12-testers-rule"],
     content: `
 <p><strong>The short answer:</strong> an Android app can only contain your front end, the screens people see. If your Replit app also has a server or a database, that part has to run online on its own, and your app has to talk to it. Find out what your Replit app is made of, fix it if needed, then run the free check.</p>
@@ -668,10 +727,16 @@ export const blogPosts: BlogPost[] = [
 <h2>What is in your Replit app?</h2>
 
 <ul>
-<li><strong>A front end only,</strong> for example React built with Vite. It can be wrapped as an Android app as it is.</li>
+<li><strong>A front end only,</strong> for example React built with Vite. Shippabel can wrap it when index.html and package.json are at the top of the project and the build script runs vite build.</li>
 <li><strong>A front end and a server in the same project,</strong> for example with Express or Flask. The server has to be deployed online. The app then calls the server's public address. A localhost address or a relative link will not work inside an Android app.</li>
 <li><strong>Pages created by the server,</strong> such as templates. There is no separate front end to package. Ask your AI tool to split the front end out first.</li>
 </ul>
+
+<h2>Why a Replit project often cannot be wrapped as it is</h2>
+
+<p>We looked at four public Replit projects on GitHub in December 2026. All four kept the web page in a folder called client, next to the server, so none of them could be wrapped as they were. Four is a small sample, but check where your index.html is. If it is in a folder, copy this into your AI tool:</p>
+
+<pre><code>Make the front end its own Vite project in a new repository, with index.html and package.json at the top and a build script that runs vite build. Leave the server in this project.</code></pre>
 
 <h2>Step 1: deploy the server part</h2>
 
@@ -685,11 +750,11 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Step 3: connect your project to GitHub</h2>
 
-<p>Replit can push your project to GitHub from its Git tool. Shippabel reads your app from GitHub, or from a zip file.</p>
+<p>In Replit, open Tools, then Git. Connect GitHub, commit your files and push. The free check also accepts a zip file, but building your app needs GitHub.</p>
 
 <h2>Step 4: run the free check</h2>
 
-<p>Paste your GitHub link into the Shippabel check. Shippabel wraps Vite front ends as Android apps automatically. If your project is built another way, the check says what is missing.</p>
+<p>Paste your GitHub link into the Shippabel check. It lists in plain words what is in the way.</p>
 
 <h2>Problems people run into</h2>
 
@@ -703,676 +768,541 @@ export const blogPosts: BlogPost[] = [
 
 <p>You need a Google Play developer account, which costs $25 once. <a href="https://shippabel.com/blog/google-play-developer-account-setup">Here is how to create one</a>. If it is a new personal account, <a href="https://shippabel.com/blog/google-play-12-testers-rule">Google's 12-tester rule</a> applies before your first public release.</p>
 
+<h2>Sources</h2>
+
+<ul>
+<li><a href="https://docs.replit.com/features/workspace-tools/git-interface" target="_blank" rel="noopener noreferrer">Replit Documentation: Git</a></li>
+<li><a href="https://capacitorjs.com/docs/getting-started" target="_blank" rel="noopener noreferrer">Capacitor: getting started</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">Google Play Console Help: testing requirements for new personal developer accounts</a></li>
+</ul>
+
 <p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
 `,
   },
   {
     slug: "publish-cursor-app-to-google-play",
     title: "How to publish your Cursor app to Google Play (2026 guide)",
-    excerpt: "You built an app with Cursor. Now what? This step-by-step guide shows you exactly how to get it on Google Play — no coding experience and no computer required.",
+    excerpt: "Cursor can build many kinds of app. Find out which kind you have, what it needs before Google Play takes it, and what happens after the upload.",
     category: "Guide",
-    readTime: "8 min read",
+    readTime: "5 min read",
     date: "2026-05-31",
-    updated: "2026-11-02",
+    updated: "2026-12-07",
     related: ["publish-claude-code-app", "google-play-12-testers-rule", "google-play-review-what-they-check"],
     content: `
-<p>So you used <strong>Cursor</strong> to build your first app. It works on your phone, it looks great, and you're ready to share it with the world. But then you hit the wall — <em>how do you actually get it on Google Play?</em></p>
+<p><strong>The short answer:</strong> it depends on what Cursor built for you. A web app made with Vite, or a mobile app made with Expo or Capacitor, can go to Google Play with Shippabel. A Next.js app needs one change first. Find out which kind you have, then run the free check.</p>
 
-<p>Publishing an app isn't hard, but there are about 40 things you need to get right. Missing even one can get your app rejected. This guide walks you through every step.</p>
+<h2>Which kind of app did Cursor make?</h2>
 
-<h2>What you need before you start</h2>
+<p>Cursor is a code editor, so it builds whatever you ask for. Copy this into Cursor to find out what you have:</p>
 
-<p>Before we dive in, here's what you'll need:</p>
-
-<ul>
-<li><strong>A Google Play Developer account</strong> — costs $25 one-time. Sign up at <a href="https://play.google.com/console" target="_blank" rel="noopener noreferrer">play.google.com/console</a>. Usually approved within hours.</li>
-<li><strong>Your app on GitHub</strong> — if your code isn't on GitHub yet, you'll need to push it there.</li>
-</ul>
-
-<p>That's it. You don't need a Mac, and you don't need Android Studio or any other developer tools.</p>
-
-<h2>Step 1: Check if your app is ready</h2>
-
-<p>Google Play has specific requirements — app icons, a privacy policy, proper configuration, and more. Most apps built with AI tools are missing several of these.</p>
-
-<p>The fastest way to find out what's missing: use a free scanner like <a href="https://shippabel.com/scan">Shippabel's app checker</a>. Paste your GitHub link and get a report in 30 seconds.</p>
-
-<p>Common issues found in Cursor-built apps:</p>
-<ul>
-<li>Missing app icon (Google Play needs a 512×512 PNG icon)</li>
-<li>No privacy policy (required for every app on Google Play)</li>
-<li>Default package name (needs to be unique, like <code>com.yourname.yourapp</code>)</li>
-<li>No splash/loading screen</li>
-<li>Hardcoded API keys in the code</li>
-</ul>
-
-<h2>Step 2: Fix the issues</h2>
-
-<p>Most issues are simple configuration changes. Here's what you need:</p>
+<pre><code>Without changing any files, tell me what kind of project this is: a Vite web app, Next.js, Expo, Capacitor or something else. Say whether index.html and package.json are at the top of the project, and what the build script in package.json runs. Then list any passwords or secret API keys that end up in the code people download.</code></pre>
 
 <ul>
-<li><strong>App name</strong> — max 30 characters, this is what shows under your icon</li>
-<li><strong>Package name</strong> — a unique ID like <code>com.yourname.yourapp</code></li>
-<li><strong>Version code &amp; version name</strong> — start with version code <code>1</code> and version name <code>1.0</code></li>
-<li><strong>App icon</strong> — a 512×512 PNG file</li>
-<li><strong>Splash screen</strong> — the loading screen people see when opening your app</li>
+<li><strong>A Vite web app,</strong> with index.html at the top and a build script that runs vite build: Shippabel wraps it as an Android app.</li>
+<li><strong>Expo or Capacitor:</strong> it is already a mobile app and is built as it is. For Expo you also connect your Expo account.</li>
+<li><strong>Next.js or Nuxt:</strong> make it a static export first. The <a href="https://shippabel.com/blog/publish-v0-app-to-google-play">v0 guide</a> has the instructions for Next.js.</li>
+<li><strong>Something else,</strong> for example pages made by a server: it cannot be packaged as it is.</li>
 </ul>
 
-<p>Tools like Shippabel can auto-fix most of these with one click — they commit the changes directly to your GitHub repo.</p>
+<h2>Put your project on GitHub</h2>
 
-<h2>Step 3: Write your store listing</h2>
+<p>Shippabel builds your app from GitHub. In Cursor you can ask: "Create a private GitHub repository for this project and push it. Do not include .env files." The free check also accepts a zip file.</p>
 
-<p>Your store listing is what convinces people to download your app. On Google Play you need:</p>
+<h2>What does the check look for?</h2>
+
+<p>It reads your project and lists in plain words what is in the way, for example a missing app icon, a default package name, no privacy policy or a secret file in the code. Settings such as the package name and version number can be fixed for you. Pictures such as the icon you add yourself.</p>
+
+<h2>Your store page and screenshots</h2>
+
+<p>Google Play wants a name, a short description, a full description, an icon, a feature graphic, at least two screenshots and a link to a privacy policy. Shippabel writes three versions of the text for you to choose from. The <a href="https://shippabel.com/blog/google-play-screenshots-guide">screenshot guide</a> has the exact picture sizes.</p>
+
+<h2>What happens when you publish?</h2>
+
+<p>Shippabel builds a signed Android App Bundle in the cloud and uploads it to the internal testing track in your own Play Console, where you can install it on your phone. Making it public is a step you take in Play Console. If your developer account is a personal one created after 13 November 2023, Google first requires a <a href="https://shippabel.com/blog/google-play-12-testers-rule">closed test with 12 testers for 14 days</a>. Then comes Google's <a href="https://shippabel.com/blog/how-long-does-google-play-review-take">review, which can take up to seven days</a>.</p>
+
+<h2>Sources</h2>
 
 <ul>
-<li><strong>App name</strong> (30 chars max)</li>
-<li><strong>Short description</strong> (80 chars max)</li>
-<li><strong>Full description</strong> — up to 4000 characters</li>
-<li><strong>Screenshots</strong> — at least 2, framed in device mockups</li>
-<li><strong>Privacy policy</strong> — a hosted web page explaining data collection</li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9866151" target="_blank" rel="noopener noreferrer">Google Play Console Help: preview assets for your store listing</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">Google Play Console Help: testing requirements for new personal developer accounts</a></li>
 </ul>
-
-<p>Writing all this from scratch takes hours. AI tools can generate it in seconds — Shippabel uses Claude AI to write 3 variants of your store listing that you can pick from.</p>
-
-<h2>Step 4: Create screenshots</h2>
-
-<p>Google Play requires screenshots showing what your app looks like. The rules are simple:</p>
-
-<ul>
-<li>At least 2 phone screenshots (up to 8)</li>
-<li>Each side between 320px and 3840px</li>
-<li>16:9 or 9:16 aspect ratio</li>
-</ul>
-
-<p>The trick: take raw screenshots on your phone, then frame them in device mockups with captions. This looks much more professional than raw screenshots.</p>
-
-<h2>Step 5: Build and submit</h2>
-
-<p>You can't submit the development version of your app — you need a <strong>production build</strong>. For Google Play, that's a signed <strong>Android App Bundle (AAB)</strong>.</p>
-
-<p>You don't need Android Studio or a computer to build it. Shippabel builds your app in the cloud and produces the signed AAB that Google Play needs.</p>
-
-<p>After building, the AAB is uploaded to your app in Google Play Console. Then you wait for review — Google usually reviews new apps in a few hours to a few days.</p>
-
-<h2>The easy way</h2>
-
-<p>If all of this sounds like a lot, it is. That's exactly why tools like <a href="https://shippabel.com">Shippabel</a> exist — they handle every step automatically. Scan, fix, write your store page, create screenshots, build, and submit. From "it works on my phone" to "it's on Google Play."</p>
-
-<h2>One rule that catches first-time publishers</h2>
-
-<p>If you created your Google Play developer account as a personal account after November 2023, Google requires a closed test with at least 12 testers for 14 days before you can release your app publicly. That adds about two weeks to a first launch. <a href="https://shippabel.com/blog/google-play-12-testers-rule">Here is how the rule works and how to get through it</a>.</p>
 
 <p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
 `,
   },
   {
     slug: "publish-bolt-app-to-google-play",
-    title: "From Bolt.new to Google Play in 24 hours",
-    excerpt: "Built something cool with Bolt.new? Here's exactly how to take it from a web prototype to a published Google Play app — step by step, no developer needed.",
+    title: "How to publish a Bolt.new app to Google Play",
+    excerpt: "Connect your Bolt project to GitHub, check it, and get it into Google Play's testing track. What it takes, and how long a first launch really takes.",
     category: "Guide",
-    readTime: "6 min read",
+    readTime: "5 min read",
     date: "2026-05-31",
-    updated: "2026-11-02",
+    updated: "2026-12-07",
     related: ["turn-a-web-app-into-an-android-app", "google-play-12-testers-rule", "google-play-screenshots-guide"],
     content: `
-<p>You just built an amazing app with <strong>Bolt.new</strong>. It works in the browser, it looks great, and you want the world to try it. But Bolt creates web apps — how do you get it on Google Play?</p>
+<p><strong>The short answer:</strong> Bolt can save your project to GitHub, and Shippabel can build an Android app from there. A first public launch is not a one-day job, though: a new personal Google account has to run a two-week test with 12 people before the app can be public.</p>
 
-<p>Good news: <strong>it's possible, and it's easier than you think.</strong></p>
+<h2>Step 1: connect Bolt to GitHub</h2>
 
-<h2>The challenge with web apps</h2>
+<p>Open your project in Bolt and select the GitHub icon at the top right. Log in to GitHub, authorize Bolt and install its GitHub app, for all your repositories or only the ones you pick. Bolt's help says you need an individual GitHub account for this; organisations are set up separately. After that, Bolt saves your changes to GitHub as you work.</p>
 
-<p>Google Play doesn't accept web apps directly. It needs a "native" Android app. But you don't need to rewrite your app. You just need to <strong>wrap it</strong>.</p>
+<h2>Step 2: check what Bolt built</h2>
 
-<p>Wrapping means taking your existing web app and putting it inside a thin native shell. Think of it like putting your web app inside a phone-shaped frame. The user sees a regular app, but inside it's running your web code.</p>
+<p>A Bolt web app is usually a Vite project, which Shippabel can wrap as an Android app: it adds the files an Android app needs and keeps your screens as they are. If you asked for a mobile app and got an Expo project, it is built as it is. The <a href="https://shippabel.com/scan">free check</a> reads your project and lists what is in the way.</p>
 
-<h2>Step 1: Push your code to GitHub</h2>
+<h2>Step 3: keep secret keys off the phone</h2>
 
-<p>If your Bolt app isn't on GitHub yet, you'll need to put it there. In Bolt, click the GitHub icon and connect your repository. This gives tools like Shippabel access to your code.</p>
+<p>Someone who downloads an Android app can read what is inside it. A secret key for a payment or AI service must stay on a server. Copy this into Bolt:</p>
 
-<h2>Step 2: Wrap it as a mobile app</h2>
+<pre><code>List every API key this app uses in code that runs on the user's device. For each secret one, move the call to a server function so the key never reaches the app. Leave public keys, such as a Supabase anon key, where they are.</code></pre>
 
-<p>Your Bolt web app needs to be wrapped as a native Android app. This involves:</p>
+<h2>Step 4: store page, build and upload</h2>
 
-<ul>
-<li>Adding the mobile configuration your app needs</li>
-<li>Adding the native shell that loads your web app</li>
-<li>Setting a unique package name</li>
-</ul>
+<p>Add an icon, <a href="https://shippabel.com/blog/google-play-screenshots-guide">screenshots</a> and a <a href="https://shippabel.com/blog/app-privacy-policy-guide">privacy policy</a>, and choose one of the three store texts Shippabel writes. Shippabel then builds a signed app in the cloud and uploads it to the internal testing track in your Play Console.</p>
 
-<p><a href="https://shippabel.com/scan">Shippabel can do this automatically</a> — scan your app, and if it detects a web project, it offers a "Make it Google Play ready" button that wraps everything for you.</p>
-
-<h2>Step 3: Add the store requirements</h2>
-
-<p>Now you need everything Google Play requires:</p>
-
-<ul>
-<li><strong>App icon</strong> — 512×512 PNG</li>
-<li><strong>Short and full description</strong> — what your app does</li>
-<li><strong>Screenshots</strong> — at least 2, in device frames</li>
-<li><strong>Privacy policy</strong> — a hosted web page</li>
-</ul>
-
-<p>All of these can be generated with AI in minutes.</p>
-
-<h2>Step 4: Build and publish</h2>
-
-<p>Shippabel builds your app in the cloud as a signed Android App Bundle (AAB), then submits it to Google Play. Google usually reviews new apps in a few hours to a few days.</p>
-
-<h2>Timeline: 24 hours</h2>
+<h2>How long does it really take?</h2>
 
 <table>
-<tr><td><strong>Hour 0-1</strong></td><td>Scan, wrap, fix issues</td></tr>
-<tr><td><strong>Hour 1-2</strong></td><td>Generate store listing and screenshots</td></tr>
-<tr><td><strong>Hour 2-3</strong></td><td>Build and submit</td></tr>
-<tr><td><strong>Hour 3-24</strong></td><td>Wait for Google review</td></tr>
+<tr><td>The free check</td><td>About 30 seconds</td></tr>
+<tr><td>Cloud build</td><td>Usually 10 to 20 minutes</td></tr>
+<tr><td>Closed test, for new personal accounts</td><td>At least 14 days</td></tr>
+<tr><td>Google's review</td><td>Up to seven days, sometimes longer</td></tr>
 </table>
 
-<p><strong>Total hands-on time: about 1 hour.</strong> The rest is waiting.</p>
+<p>Plan on about three weeks for a first launch. Here is <a href="https://shippabel.com/blog/google-play-12-testers-rule">how to get through the 12-tester test</a>.</p>
 
-<h2>One rule that catches first-time publishers</h2>
+<h2>Sources</h2>
 
-<p>If you created your Google Play developer account as a personal account after November 2023, Google requires a closed test with at least 12 testers for 14 days before you can release your app publicly. That adds about two weeks to a first launch. <a href="https://shippabel.com/blog/google-play-12-testers-rule">Here is how the rule works and how to get through it</a>.</p>
+<ul>
+<li><a href="https://support.bolt.new/integrations/git" target="_blank" rel="noopener noreferrer">Bolt Help: GitHub integration</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">Google Play Console Help: testing requirements for new personal developer accounts</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9859751" target="_blank" rel="noopener noreferrer">Google Play Console Help: publish your app</a></li>
+</ul>
 
-<p><a href="https://shippabel.com/scan">Get started for free →</a></p>
+<p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
 `,
   },
   {
     slug: "google-play-screenshots-guide",
-    title: "The complete guide to Google Play screenshots (2026)",
-    excerpt: "Screenshots help people decide to download your app. Here are the sizes Google Play needs, how many to add, and how to make them look professional.",
+    title: "Google Play screenshots: sizes and rules (2026)",
+    excerpt: "The exact sizes and rules for screenshots, the feature graphic and the icon on Google Play, and what Google recommends you leave out.",
     category: "Design",
-    readTime: "5 min read",
+    readTime: "4 min read",
     date: "2026-05-31",
-    updated: "2026-05-31",
-    related: ["google-play-review-what-they-check", "app-privacy-policy-guide", "publish-lovable-app"],
+    updated: "2026-12-07",
+    related: ["google-play-review-what-they-check", "app-privacy-policy-guide", "how-long-does-google-play-review-take"],
     content: `
-<p>Your app's screenshots are the first thing people see on Google Play. Studies show they're the <strong>#1 factor that determines whether someone downloads your app</strong>. Yet most indie developers rush through them.</p>
+<p><strong>The short answer:</strong> you need at least two screenshots, as JPEG or 24-bit PNG without transparency, with each side between 320 and 3,840 pixels and the long side no more than 2.3 times the short side. To be eligible for promotion, add at least four at 1080 pixels or more, such as 1080 × 1920.</p>
 
-<p>Here's everything you need to know.</p>
+<h2>What does Google Play require?</h2>
 
-<h2>What Google Play requires</h2>
+<table>
+<tr><td><strong>Screenshots</strong></td><td>At least 2. JPEG or 24-bit PNG (no alpha), up to 8 MB each, sides from 320 to 3,840 pixels, long side at most 2.3 times the short side</td></tr>
+<tr><td><strong>Feature graphic</strong></td><td>1024 × 500 pixels, JPEG or 24-bit PNG (no alpha)</td></tr>
+<tr><td><strong>App icon</strong></td><td>512 × 512 pixels, 32-bit PNG, up to 1024 KB</td></tr>
+</table>
+
+<p>You need all three to publish your store page.</p>
+
+<h2>Why can a capture from your own phone be too tall?</h2>
+
+<p>Some phones make pictures that break the 2.3 rule. A 1080 × 2400 capture passes (2.22 times), but 1080 × 2520 does not (2.33 times). Crop it, for example by cutting away the status bar and the bottom buttons.</p>
+
+<h2>What does Google recommend?</h2>
+
+<p>These are recommendations, not requirements. Google says that ignoring them can change how your pictures are shown or limit your chances of promotion.</p>
 
 <ul>
-<li><strong>Minimum:</strong> 2 phone screenshots</li>
-<li><strong>Recommended:</strong> 4-8 screenshots</li>
-<li><strong>Maximum:</strong> 8 per type</li>
-<li><strong>Size:</strong> each side between 320px and 3840px</li>
-<li><strong>Aspect ratio:</strong> 16:9 (landscape) or 9:16 (portrait)</li>
+<li>Show the real app, with captures of your own screens.</li>
+<li>Add a tagline only if it is needed, and keep it under 20% of the picture.</li>
+<li>Leave out calls to action such as "Download now" or "Try now".</li>
+<li>Leave out claims about ranking or awards.</li>
+<li>Avoid pictures of devices, because they go out of date quickly and can put some people off.</li>
+<li>Tidy the status bar: full battery and signal, no stray notifications.</li>
 </ul>
 
-<p>You'll also want a <strong>feature graphic</strong> (1024×500 PNG) — the banner that appears at the top of your store listing.</p>
-
-<h2>What makes great screenshots</h2>
-
-<h3>1. Don't just show raw screens</h3>
-<p>Raw screenshots look amateurish. Instead, put them inside <strong>device frames</strong> (Android phone mockups) and add captions explaining what each screen does.</p>
-
-<h3>2. Lead with your best feature</h3>
-<p>The first 2-3 screenshots are visible without scrolling. Put your app's most impressive or unique feature first.</p>
-
-<h3>3. Add context with captions</h3>
-<p>Each screenshot should have a short caption: "Track your workouts", "See your progress", "Compete with friends". Keep it under 5 words.</p>
-
-<h3>4. Use consistent branding</h3>
-<p>Same background colors, same font, same style across all screenshots. This looks professional and trustworthy.</p>
-
-<h2>How to create them without a designer</h2>
+<h2>Which picture should come first?</h2>
 
 <ol>
-<li><strong>Take screenshots</strong> on your phone (or emulator)</li>
-<li><strong>Frame them</strong> in device mockups using a tool like <a href="https://shippabel.com">Shippabel's screenshot editor</a></li>
-<li><strong>Add captions</strong> and background colors</li>
-<li><strong>Export</strong> at the correct sizes</li>
+<li>The screen where the main thing happens.</li>
+<li>The result people get from it.</li>
+<li>What makes your app different from others like it.</li>
+<li>Settings or account screens only if they matter.</li>
 </ol>
 
-<p>Shippabel's built-in screenshot editor handles all of this — drag and drop your screenshots, choose a phone frame, add text, pick colors, and export at Google Play dimensions.</p>
+<h2>Making them with Shippabel</h2>
 
-<p><a href="https://shippabel.com/scan">Try it free →</a></p>
+<p>Shippabel's screenshot editor makes up to five tall pictures (9:16) with captions and coloured backgrounds, and shows your screen inside a phone outline. If you want to follow Google's advice about device pictures too, upload your own captures to Play Console instead.</p>
+
+<h2>Sources</h2>
+
+<ul>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9866151" target="_blank" rel="noopener noreferrer">Google Play Console Help: preview assets for your store listing</a></li>
+</ul>
+
+<p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
 `,
   },
   {
     slug: "google-play-review-what-they-check",
     title: "What Google checks during Play review (and how to pass)",
-    excerpt: "Google Play rejects apps that miss policy requirements. Here's what the review looks for and how to make sure your app passes on the first try.",
+    excerpt: "What Google asks for before it reviews your app, the two rules wrapped web apps should know, and what to do if your app is rejected.",
     category: "Google Play",
-    readTime: "7 min read",
+    readTime: "5 min read",
     date: "2026-05-31",
-    updated: "2026-05-31",
+    updated: "2026-12-07",
     related: ["how-long-does-google-play-review-take", "google-play-data-safety-form", "app-privacy-policy-guide"],
     content: `
-<p>Google Play rejects plenty of first-time submissions — not because the apps are bad, but because developers miss small but important requirements.</p>
+<p><strong>The short answer:</strong> your app has to work and do something useful, your store page has to match the app, and your declarations have to be true: privacy policy, Data safety, ads, content rating, target audience and, if people must sign in, a way in for the reviewer. Fill in all of them before you send the app for review.</p>
 
-<p>Here's what Google's review actually checks, and how to pass on the first try.</p>
+<h2>What must be filled in first?</h2>
 
-<h2>The basics that must be right</h2>
+<ul>
+<li><strong>Privacy policy.</strong> Every app needs one, linked in Play Console and inside the app. Here is <a href="https://shippabel.com/blog/app-privacy-policy-guide">what it must say</a>.</li>
+<li><strong>Data safety.</strong> Every developer has to complete it accurately. Here is <a href="https://shippabel.com/blog/google-play-data-safety-form">how to fill it in</a>.</li>
+<li><strong>Ads.</strong> Say whether your app contains ads.</li>
+<li><strong>App access.</strong> If parts of the app are behind a sign-in, give Google the details needed to get in.</li>
+<li><strong>Content rating.</strong> Answer the questionnaire, or your app may be listed as "Unrated".</li>
+<li><strong>Target audience.</strong> Say which age group the app is for.</li>
+</ul>
 
-<h3>1. Your app must work</h3>
-<p>This sounds obvious, but Google will reject apps that crash, have broken buttons, or show empty screens. Test every screen before submitting.</p>
+<h2>Can a wrapped web app pass?</h2>
 
-<h3>2. You need a privacy policy</h3>
-<p>Every app needs a privacy policy — even if you don't collect any data. It must be hosted on a public URL and linked in Google Play Console.</p>
+<p>Two rules matter when your app is a web app in an Android wrapper. Google does not allow apps whose main purpose is to show a website in a web view without the owner's permission. And it does not allow apps with only limited functionality and content, such as an app that is nothing but text. So wrap an app that does something, not your marketing page.</p>
 
-<h3>3. Complete the required forms</h3>
-<p>Google requires a <strong>Data safety</strong> form, a <strong>content rating</strong> questionnaire, and a <strong>target audience</strong> declaration before you can publish. Leaving these blank blocks your release.</p>
+<h2>Mistakes worth checking for</h2>
 
-<h3>4. Accurate screenshots and listing</h3>
-<p>Your screenshots and description must match the actual app. Don't use mockups or claims that don't reflect what the user gets.</p>
+<ul>
+<li>Crashes, buttons that do nothing, or "coming soon" screens.</li>
+<li>A description or screenshots that promise things the app does not do.</li>
+<li>A Data safety form that does not match what the app collects.</li>
+<li>Asking for permissions, such as camera or location, that the app never uses.</li>
+</ul>
 
-<h2>Common reasons Google blocks a release</h2>
+<h2>How long does review take?</h2>
 
-<h3>Policy: Misleading claims or metadata</h3>
-<p>Your description or screenshots promise things the app doesn't do. <strong>Fix:</strong> Keep your listing honest and up to date.</p>
+<p>Plan for <a href="https://shippabel.com/blog/how-long-does-google-play-review-take">up to seven days</a>, and longer in exceptional cases.</p>
 
-<h3>Policy: Data safety mismatch</h3>
-<p>Your data safety form doesn't match what the app actually collects. <strong>Fix:</strong> Declare every type of data your app collects, and have a complete privacy policy.</p>
+<h2>What if you are rejected?</h2>
 
-<h3>Policy: Broken or incomplete app</h3>
-<p>Crashes, placeholder content, or "coming soon" sections. <strong>Fix:</strong> Test thoroughly and make sure every part is complete.</p>
+<p>For an update, Google says you can fix the issue and send it again, or appeal. For a first app that is still a draft, you cannot publish until the errors are fixed. Read the reason in Play Console before you change anything.</p>
 
-<h3>Policy: Permissions you don't use</h3>
-<p>Requesting permissions (camera, location) the app never uses raises flags. <strong>Fix:</strong> Only request what you actually need.</p>
+<h2>Sources</h2>
 
-<h2>How to pass on the first try</h2>
+<ul>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9859455" target="_blank" rel="noopener noreferrer">Google Play Console Help: prepare your app for review</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/10144311" target="_blank" rel="noopener noreferrer">Google Play policy: User Data</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9898783" target="_blank" rel="noopener noreferrer">Google Play policy: functionality, content and user experience</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9899034" target="_blank" rel="noopener noreferrer">Google Play policy: spam</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9859751" target="_blank" rel="noopener noreferrer">Google Play Console Help: publish your app</a></li>
+</ul>
 
-<ol>
-<li><strong>Use a scanner</strong> — tools like <a href="https://shippabel.com/scan">Shippabel</a> check your app against Google Play requirements before you submit</li>
-<li><strong>Test on a real device</strong> — not just an emulator</li>
-<li><strong>Write a real privacy policy</strong> — AI can generate one for you</li>
-<li><strong>Fill in the data safety, content rating, and target audience forms completely</strong></li>
-<li><strong>Take fresh screenshots</strong> — make sure they match the current version</li>
-</ol>
-
-<h2>What happens if you get rejected</h2>
-
-<p>Don't panic. Google tells you what to fix. You correct the issue and resubmit — most resubmissions clear quickly.</p>
-
-<p><a href="https://shippabel.com/scan">Check your app before submitting →</a></p>
+<p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
 `,
   },
   {
     slug: "app-privacy-policy-guide",
-    title: "App privacy policy: why you need one and how to create it free",
-    excerpt: "Google Play requires a privacy policy for every app. Here's what it needs to say, where to host it, and how to create one in 60 seconds.",
+    title: "App privacy policy for Google Play: what it must include",
+    excerpt: "Every app on Google Play needs a privacy policy, even if it collects nothing. What it must say, where it must be linked, and where to put it.",
     category: "Legal",
     readTime: "4 min read",
     date: "2026-04-02",
-    updated: "2026-05-31",
+    updated: "2026-12-07",
     related: ["google-play-data-safety-form", "google-play-review-what-they-check", "google-play-developer-account-setup"],
     content: `
-<p>Every app on Google Play needs a <strong>privacy policy</strong>. No exceptions. Even if your app doesn't collect any data, you still need one.</p>
+<p><strong>The short answer:</strong> every app on Google Play needs one, even an app that collects no data. Put it on a public web page (not a PDF), link it in Play Console and inside your app, and say what your app collects, what it does with it, how long it keeps it and how people can have it deleted.</p>
 
-<p>Here's everything you need to know.</p>
-
-<h2>Why you need a privacy policy</h2>
+<h2>What must it include?</h2>
 
 <ul>
-<li><strong>Google requires it</strong> — your app can't be published, and can be removed, without one</li>
-<li><strong>Laws require it</strong> — GDPR (Europe), CCPA (California), and others mandate privacy disclosure</li>
-<li><strong>The data safety form depends on it</strong> — Google's Data safety section asks you to declare what you collect</li>
-<li><strong>Users expect it</strong> — it builds trust</li>
+<li>Who you are, and how to contact you about privacy</li>
+<li>Which personal and sensitive data the app accesses, collects, uses and shares, and with whom</li>
+<li>How the data is kept safe</li>
+<li>How long you keep it, and how it gets deleted</li>
+<li>A clear label, for example "Privacy policy" in the title</li>
+<li>The developer name shown on your store page, or the name of your app</li>
 </ul>
 
-<h2>What your privacy policy must include</h2>
+<h2>Where does it go?</h2>
+
+<p>On a web address that is live, open to everyone, not blocked in some countries, not a PDF, and not something visitors can edit. A page on your own website works, and so does a free page on GitHub Pages. Add the link in Play Console and also somewhere inside the app, such as the settings screen.</p>
+
+<h2>Do people create accounts in your app?</h2>
+
+<p>Then they must be able to delete their account, both inside the app and on a web page outside it. Freezing or deactivating an account does not count.</p>
+
+<h2>How do you write it?</h2>
+
+<p>Start from what your app really does. Copy this into your AI tool:</p>
+
+<pre><code>Read this project and list every kind of personal data it collects or sends anywhere, including through services for analytics, sign-in, payments or AI. Then write a privacy policy in plain English with my name, my contact email, how long data is kept and how people can have it deleted. Mark anything you are unsure about.</code></pre>
+
+<p>Shippabel can also write a draft from the services it finds in your code. Whoever writes the first version, you are responsible for it being true: read it, fill in what is missing, and update it when your app changes. These are Google's rules; laws such as the GDPR can ask for more.</p>
+
+<h2>Is it the same as the Data safety form?</h2>
+
+<p>No. The <a href="https://shippabel.com/blog/google-play-data-safety-form">Data safety form</a> is a separate questionnaire in Play Console, and its answers have to match your policy.</p>
+
+<h2>Sources</h2>
 
 <ul>
-<li>What data your app collects (even if the answer is "nothing")</li>
-<li>How the data is used</li>
-<li>Whether data is shared with third parties</li>
-<li>How users can request data deletion</li>
-<li>Your contact information</li>
-<li>If you use analytics, ads, or third-party services — name them</li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/10144311" target="_blank" rel="noopener noreferrer">Google Play policy: User Data</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9859455" target="_blank" rel="noopener noreferrer">Google Play Console Help: prepare your app for review</a></li>
 </ul>
 
-<h2>Where to host it</h2>
-
-<p>Your privacy policy needs to be on a public URL that anyone can access. Options:</p>
-
-<ul>
-<li><strong>Your own website</strong> — add a /privacy page</li>
-<li><strong>GitHub Pages</strong> — free hosting for a simple HTML page</li>
-<li><strong>Shippabel</strong> — generates and hosts it for you automatically</li>
-</ul>
-
-<h2>How to create one in 60 seconds</h2>
-
-<p>You don't need a lawyer. AI can write a privacy policy that covers all the requirements. <a href="https://shippabel.com">Shippabel</a> analyzes your app's code to detect what data you collect and which third-party services you use, then generates a complete privacy policy and hosts it for you.</p>
-
-<p>It looks at your <code>package.json</code> for services like Firebase, Supabase, Stripe, analytics SDKs, and ad networks. Then it writes a policy that accurately describes your data practices — and helps you fill in Google's Data safety form to match.</p>
-
-<h2>Important: keep it updated</h2>
-
-<p>If you add new features that collect data (like analytics or push notifications), update your privacy policy and your Data safety form. Google can audit this at any time.</p>
-
-<p><a href="https://shippabel.com/scan">Generate your privacy policy for free →</a></p>
+<p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
 `,
   },
   {
     slug: "publish-lovable-app",
     title: "How to publish your Lovable app to Google Play",
-    excerpt: "Lovable makes building apps easy but doesn't publish them for you. Here's how to take a Lovable project from preview to Google Play without touching code.",
+    excerpt: "Older Lovable projects can be wrapped as an Android app. Projects made since May 2026 use TanStack Start. How to tell which you have, and what to do.",
     category: "Guide",
-    readTime: "6 min read",
+    readTime: "5 min read",
     date: "2026-04-02",
-    updated: "2026-11-02",
+    updated: "2026-12-07",
     related: ["turn-a-web-app-into-an-android-app", "google-play-12-testers-rule", "publish-bolt-app-to-google-play"],
     content: `
-<p><strong>Lovable</strong> is amazing for building apps fast. You describe what you want, and it builds it. But when you're done, you have a web app — and Google Play doesn't accept web apps directly.</p>
+<p><strong>The short answer:</strong> it depends on when your project was made. Lovable projects built with React and Vite, the standard before 13 May 2026, can be wrapped as an Android app by Shippabel. Newer projects use TanStack Start, which Shippabel cannot wrap automatically yet. Check which one you have before you pay for anything.</p>
 
-<p>Here's how to get your Lovable app onto Google Play.</p>
+<h2>Which kind is your project?</h2>
 
-<h2>Why your Lovable app isn't "store ready" yet</h2>
+<p>Connect the project to GitHub, open the file package.json there and look for "@tanstack/react-start". If it is there, your project uses TanStack Start. If it is not, and a file called index.html sits at the top of the repository, it is the older kind.</p>
 
-<p>Lovable creates web applications (React apps). Google Play requires a <strong>native Android app</strong> — one that's packaged specifically for phones.</p>
+<h2>Connect Lovable to GitHub</h2>
 
-<p>The good news: you don't need to rebuild anything. Your Lovable app just needs to be <strong>wrapped</strong> — packaged inside a mobile shell that makes it work as a native app.</p>
+<p>In Lovable, open More, then Developer, then Git, then GitHub. A workspace owner or admin adds the GitHub connection once, then you connect the project. Lovable creates a new private repository and keeps it in step with your project. Connecting to GitHub is available on all plans.</p>
 
-<h2>Step 1: Get your code on GitHub</h2>
+<h2>If your project uses React and Vite</h2>
 
-<p>Lovable connects to GitHub automatically. If you haven't already, push your project to a GitHub repository. You'll need this link for the next step.</p>
+<p>Run the <a href="https://shippabel.com/scan">free check</a>. Shippabel can wrap the app, fix the settings it can, write your store page, and build it. The finished app is uploaded to the internal testing track in your Play Console.</p>
 
-<h2>Step 2: Scan and wrap it</h2>
+<h2>If your project uses TanStack Start</h2>
 
-<p>Go to <a href="https://shippabel.com/scan">shippabel.com/scan</a> and paste your GitHub link. Shippabel will:</p>
+<p>This kind of app prepares its pages on a server, and an Android app does not contain a server. TanStack Start has a mode that produces plain files instead, but we have not tested it with Lovable projects, and Shippabel does not wrap them yet. If that is your project, wait with buying a plan.</p>
 
-<ul>
-<li>Detect that it's a web app built with React</li>
-<li>Show you a readiness score</li>
-<li>Offer to <strong>wrap it as a mobile app</strong> automatically</li>
-</ul>
+<h2>After the upload</h2>
 
-<p>Click "Make it Google Play ready" and Shippabel wraps your Lovable app as a native Android app — adding all the mobile configuration your app needs.</p>
+<p>A new personal developer account has to run a <a href="https://shippabel.com/blog/google-play-12-testers-rule">closed test with 12 testers for 14 days</a> before the app can be public. Plan on about three weeks from first upload to launch.</p>
 
-<h2>Step 3: Create your store listing</h2>
-
-<p>Every app on Google Play needs:</p>
+<h2>Sources</h2>
 
 <ul>
-<li><strong>An app name</strong> — what shows under the icon (30 chars max)</li>
-<li><strong>A short and full description</strong> — what your app does and why people should download it</li>
-<li><strong>Screenshots</strong> — at least 2 showing your app's best features</li>
-<li><strong>A privacy policy</strong> — required for every Google Play app</li>
+<li><a href="https://docs.lovable.dev/features/upgrade-to-tanstack-start" target="_blank" rel="noopener noreferrer">Lovable Documentation: upgrade to TanStack Start</a></li>
+<li><a href="https://docs.lovable.dev/integrations/github" target="_blank" rel="noopener noreferrer">Lovable Documentation: GitHub</a></li>
+<li><a href="https://tanstack.com/start/latest/docs/framework/react/guide/spa-mode" target="_blank" rel="noopener noreferrer">TanStack Start: SPA mode</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">Google Play Console Help: testing requirements for new personal developer accounts</a></li>
 </ul>
 
-<p>Shippabel's AI writes all of this for you. Just describe your app in a sentence or two, and it generates 3 versions you can pick from.</p>
-
-<h2>Step 4: Build and submit</h2>
-
-<p>Shippabel triggers a production build in the cloud (a signed Android App Bundle), then submits it to Google Play. You just click "Start build" and wait. Google usually reviews new apps in a few hours to a few days.</p>
-
-<h2>What you need</h2>
-
-<ul>
-<li>A <strong>Google Play Developer account</strong> ($25 one-time)</li>
-<li>Your app on <strong>GitHub</strong></li>
-</ul>
-
-<p>That's it. No Android Studio, no Mac, no terminal commands.</p>
-
-<h2>One rule that catches first-time publishers</h2>
-
-<p>If you created your Google Play developer account as a personal account after November 2023, Google requires a closed test with at least 12 testers for 14 days before you can release your app publicly. That adds about two weeks to a first launch. <a href="https://shippabel.com/blog/google-play-12-testers-rule">Here is how the rule works and how to get through it</a>.</p>
-
-<p><a href="https://shippabel.com/scan">Check your Lovable app for free →</a></p>
+<p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
 `,
   },
   {
     slug: "publish-base44-app",
     title: "How to publish your Base44 app to Google Play",
-    excerpt: "Built your app on Base44? Here's the complete guide to getting it published on Google Play — no developer experience required.",
+    excerpt: "What it takes to get your code out of Base44, which Base44 projects can be wrapped as an Android app, and what stays online after you publish.",
     category: "Guide",
     readTime: "5 min read",
     date: "2026-04-02",
-    updated: "2026-11-02",
+    updated: "2026-12-07",
     related: ["publish-lovable-app", "turn-a-web-app-into-an-android-app", "google-play-12-testers-rule"],
     content: `
-<p><strong>Base44</strong> lets you build real apps just by describing them. But once your app is ready, Base44 doesn't handle publishing to Google Play.</p>
+<p><strong>The short answer:</strong> you need your code on GitHub, which takes a Base44 Builder plan or higher, and the right kind of project. A Base44 app built with React and Vite can be wrapped as an Android app by Shippabel. One built with TanStack Start is a project Shippabel cannot wrap yet.</p>
 
-<p>That's where this guide comes in.</p>
+<h2>Step 1: get your code out of Base44</h2>
 
-<h2>The gap between "built" and "published"</h2>
+<p>Base44's help says you need a Builder plan or higher to connect GitHub. Downloading the project as a zip file also needs a paid plan. The zip holds your screens, backend functions and data structure, but not your app's data, secrets or users.</p>
 
-<p>Building an app and publishing it are two completely different things. Publishing to Google Play requires:</p>
+<h2>Step 2: check which kind you have</h2>
 
-<ul>
-<li>Wrapping your app as a native Android app</li>
-<li>Creating a unique app identity (package name)</li>
-<li>Designing store screenshots</li>
-<li>Writing a store description that gets downloads</li>
-<li>Setting up a privacy policy</li>
-<li>Building a signed production version (AAB)</li>
-<li>Submitting to Google for review</li>
-</ul>
+<p>Base44 describes two kinds of project. Open the file package.json. If it lists "@tanstack/react-start", your app uses TanStack Start. If it does not, and index.html sits at the top of the project next to package.json, it is a Vite app.</p>
 
-<p>That's a lot of steps. But each one can be automated.</p>
+<h2>What stays online?</h2>
 
-<h2>The fastest path from Base44 to Google Play</h2>
+<p>The Android app contains your screens. Your data, sign-in and backend functions keep running on a server, as they do for the web version. So try signing in and saving something in the Android version before you release it.</p>
 
-<ol>
-<li><strong>Export your code</strong> to GitHub from Base44</li>
-<li><strong>Scan it</strong> at <a href="https://shippabel.com/scan">shippabel.com/scan</a> — see exactly what needs fixing</li>
-<li><strong>Click "Make it Google Play ready"</strong> — wraps it as a mobile app automatically</li>
-<li><strong>Generate your store page</strong> — AI writes your name, short description, and full description</li>
-<li><strong>Create screenshots</strong> — frame them in Android phone mockups</li>
-<li><strong>Build and submit</strong> — one click to Google Play</li>
-</ol>
+<h2>Step 3: store page, build and upload</h2>
 
-<p>Total hands-on time: about 30 minutes. Then you wait for Google's review — usually a few hours to a few days.</p>
+<p>Run the <a href="https://shippabel.com/scan">free check</a>, add an icon, <a href="https://shippabel.com/blog/google-play-screenshots-guide">screenshots</a> and a privacy policy, and choose your store text. Shippabel builds a signed app and uploads it to the internal testing track in your Play Console.</p>
 
-<h2>Cost breakdown</h2>
+<h2>What does it cost?</h2>
 
 <table>
-<tr><td>Google Play Developer account</td><td>$25 one-time</td></tr>
-<tr><td>Shippabel (scan + publish)</td><td>$99 one-time</td></tr>
-<tr><td><strong>Total to go live on Google Play</strong></td><td><strong>$124</strong></td></tr>
+<tr><td>Google Play developer account</td><td>$25 once</td></tr>
+<tr><td>Shippabel, one app</td><td>$99 once</td></tr>
+<tr><td>Base44</td><td>A Builder plan or higher, for GitHub</td></tr>
 </table>
 
-<h2>One rule that catches first-time publishers</h2>
+<h2>After the upload</h2>
 
-<p>If you created your Google Play developer account as a personal account after November 2023, Google requires a closed test with at least 12 testers for 14 days before you can release your app publicly. That adds about two weeks to a first launch. <a href="https://shippabel.com/blog/google-play-12-testers-rule">Here is how the rule works and how to get through it</a>.</p>
+<p>A new personal developer account has to run a <a href="https://shippabel.com/blog/google-play-12-testers-rule">closed test with 12 testers for 14 days</a> before the app can be public.</p>
 
-<p><a href="https://shippabel.com/scan">Check your Base44 app for free →</a></p>
+<h2>Sources</h2>
+
+<ul>
+<li><a href="https://docs.base44.com/documentation/building-your-app/developer-tools" target="_blank" rel="noopener noreferrer">Base44 Documentation: developer tools</a></li>
+<li><a href="https://docs.base44.com/developers/app-code/overview/project-structure" target="_blank" rel="noopener noreferrer">Base44 Documentation: project structure</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">Google Play Console Help: testing requirements for new personal developer accounts</a></li>
+</ul>
+
+<p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
 `,
   },
   {
     slug: "publish-chatgpt-built-app",
     title: "Built an app with ChatGPT? How to publish it to Google Play",
-    excerpt: "ChatGPT can write your app's code. But it can't submit it to Google Play. This guide bridges the gap from 'working prototype' to 'published on Google Play.'",
+    excerpt: "ChatGPT wrote the code, but Google Play wants an Android app. Turn what you have into a project that can be built, then check it and upload it.",
     category: "Guide",
-    readTime: "7 min read",
+    readTime: "5 min read",
     date: "2026-04-02",
-    updated: "2026-11-02",
+    updated: "2026-12-07",
     related: ["publish-replit-app-to-google-play", "how-much-does-it-cost-to-publish-an-app", "google-play-12-testers-rule"],
     content: `
-<p>You did it. You used <strong>ChatGPT</strong> to write your app — prompt by prompt, feature by feature. It works. It looks good. Now you want people to actually use it.</p>
+<p><strong>The short answer:</strong> ChatGPT gives you code, and Google Play wants a signed Android app. First get your code into one project on GitHub. If it is a web app made with Vite, Shippabel can turn it into an Android app, build it and upload it to your Play Console.</p>
 
-<p>But when you ask ChatGPT "how do I publish this to Google Play?" you get a wall of technical instructions about Android Studio, signing keys, Gradle, and terminal commands. <em>That's not what you signed up for.</em></p>
+<h2>What did ChatGPT give you?</h2>
 
-<h2>Why ChatGPT can't help you publish</h2>
+<p>One web page, or a few files you pasted together, cannot be built as an app yet. Copy this into ChatGPT, together with your code:</p>
 
-<p>ChatGPT is great at writing code. But publishing an app requires:</p>
+<pre><code>Turn my app into a Vite project that I can put on GitHub. Put index.html and package.json at the top, make "npm run build" run vite build, and give me every file with its full path. Keep the app looking and working the same.</code></pre>
 
-<ul>
-<li>Building your code into a signed app bundle (AAB)</li>
-<li>Signing it with the right credentials</li>
-<li>Uploading it to Google Play Console</li>
-<li>Filling out store metadata and the data safety form</li>
-<li>Creating correctly-sized screenshots</li>
-<li>Passing Google's review</li>
-</ul>
+<h2>Put it on GitHub</h2>
 
-<p>These are <em>actions</em>, not code. ChatGPT can explain them but can't do them for you.</p>
+<p>Create a free GitHub account, make a new private repository and upload your files there. Leave out any file called .env, which is where secrets are usually kept.</p>
 
-<h2>The solution: let a tool do it</h2>
-
-<p><a href="https://shippabel.com">Shippabel</a> picks up exactly where ChatGPT leaves off. You have working code — Shippabel turns it into a published Google Play app.</p>
-
-<h3>What ChatGPT does</h3>
-<p>Writes your app code, helps you debug, creates components and features.</p>
-
-<h3>What Shippabel does</h3>
-<p>Scans your code for Google Play requirements, fixes issues, wraps it as a mobile app, writes your store page, creates screenshots, builds the AAB in the cloud, and submits to Google Play.</p>
-
-<h2>How to go from ChatGPT code to Google Play</h2>
-
-<ol>
-<li><strong>Put your code on GitHub</strong> — create a repo and push your files</li>
-<li><strong>Scan at shippabel.com</strong> — paste your GitHub link, get a readiness report</li>
-<li><strong>Fix and wrap</strong> — auto-fix issues, wrap as a mobile app if needed</li>
-<li><strong>Write store listing</strong> — AI generates your app name, short and full description</li>
-<li><strong>Build and publish</strong> — automated cloud build and submission to Google Play</li>
-</ol>
-
-<h2>Common ChatGPT app issues we find</h2>
+<h2>Four things to try before you publish</h2>
 
 <ul>
-<li><strong>API keys in the code</strong> — ChatGPT often hardcodes keys that should be hidden</li>
-<li><strong>No error handling</strong> — the app crashes when things go wrong</li>
-<li><strong>Missing mobile config</strong> — no package name, no icons, no version code</li>
-<li><strong>Web-only code</strong> — needs wrapping to work as a mobile app</li>
+<li><strong>Secret keys.</strong> Someone who downloads your app can read what is inside it. A key for an AI or payment service must stay on a server.</li>
+<li><strong>No internet.</strong> Turn it off and see what the app does. An empty screen is a problem.</li>
+<li><strong>Saved data.</strong> Close the app, open it again, and see whether things are still there.</li>
+<li><strong>A small screen.</strong> Try every screen on a phone, with the keyboard open too.</li>
 </ul>
 
-<p>All of these are fixable — most automatically.</p>
+<h2>Then publish</h2>
 
-<h2>One rule that catches first-time publishers</h2>
+<p>Run the <a href="https://shippabel.com/scan">free check</a>, fix what it lists, and choose one of the three store texts Shippabel writes. Shippabel builds the app and uploads it to the internal testing track. A new personal account then has to run a <a href="https://shippabel.com/blog/google-play-12-testers-rule">closed test with 12 testers for 14 days</a> before the app can be public.</p>
 
-<p>If you created your Google Play developer account as a personal account after November 2023, Google requires a closed test with at least 12 testers for 14 days before you can release your app publicly. That adds about two weeks to a first launch. <a href="https://shippabel.com/blog/google-play-12-testers-rule">Here is how the rule works and how to get through it</a>.</p>
+<h2>Sources</h2>
 
-<p><a href="https://shippabel.com/scan">Scan your ChatGPT app for free →</a></p>
+<ul>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">Google Play Console Help: testing requirements for new personal developer accounts</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9898783" target="_blank" rel="noopener noreferrer">Google Play policy: functionality, content and user experience</a></li>
+</ul>
+
+<p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
 `,
   },
   {
     slug: "publish-claude-code-app",
     title: "How to publish an app built with Claude Code to Google Play",
-    excerpt: "Claude Code can build entire apps from a conversation. Here's how to take that code and get it published on Google Play — the non-technical way.",
+    excerpt: "Claude Code can prepare the project for you. What to ask it to check, which kinds of app can be built, and which steps happen in Google's console.",
     category: "Guide",
-    readTime: "6 min read",
+    readTime: "4 min read",
     date: "2026-04-02",
-    updated: "2026-11-02",
+    updated: "2026-12-07",
     related: ["publish-cursor-app-to-google-play", "publish-v0-app-to-google-play", "google-play-12-testers-rule"],
     content: `
-<p><strong>Claude Code</strong> from Anthropic is one of the most powerful AI coding tools available. It can build complete applications from a conversation — frontend, backend, database, the whole thing.</p>
+<p><strong>The short answer:</strong> let Claude Code prepare the project, then let Shippabel do the store part. You need a Vite web app, or an Expo or Capacitor app, on GitHub. Next.js and Nuxt apps need a static export first. After that Shippabel can write the store page, build the app and upload it to your Play Console.</p>
 
-<p>But when it's time to publish, you're on your own. Here's how to bridge that gap.</p>
+<h2>What to ask Claude Code first</h2>
 
-<h2>What Claude Code gives you</h2>
+<pre><code>Check whether this project can be packaged as an Android app. Tell me if it is a Vite web app, Expo, Capacitor, Next.js or something else. If it is a Vite app, make sure index.html and package.json are at the top of the repository and that the build script runs vite build. Then search for secret keys that end up in the code users download, and propose how to move those calls to a server. Show me the changes before you make them.</code></pre>
 
-<p>Claude Code typically creates:</p>
+<h2>What the free check adds</h2>
+
+<p>Claude Code knows your code. The <a href="https://shippabel.com/scan">free check</a> looks at it with Google Play in mind: app icon, package name, version number, privacy policy link and secret files. Settings such as the package name and version can be fixed for you.</p>
+
+<h2>Steps that happen in Google's console</h2>
 
 <ul>
-<li>A React or React Native application</li>
-<li>Backend logic with Supabase, Firebase, or similar</li>
-<li>A complete project structure pushed to GitHub</li>
+<li>Create a developer account ($25 once).</li>
+<li>Create your app in Play Console the first time, and connect your account so the build can be uploaded.</li>
+<li>Fill in the <a href="https://shippabel.com/blog/google-play-data-safety-form">Data safety form</a>, content rating and target audience.</li>
+<li>For a new personal account, run the <a href="https://shippabel.com/blog/google-play-12-testers-rule">closed test with 12 testers for 14 days</a>.</li>
 </ul>
 
-<p>What it <em>doesn't</em> set up: Google Play configuration, icons, screenshots, store descriptions, privacy policies, build pipelines, or submission credentials.</p>
+<h2>Building and uploading</h2>
 
-<h2>From Claude Code to Google Play</h2>
+<p>Shippabel builds a signed Android App Bundle in the cloud, usually in 10 to 20 minutes, and uploads it to your internal testing track. You release it to the public from Play Console.</p>
 
-<h3>1. Check what's missing</h3>
-<p>Paste your GitHub link at <a href="https://shippabel.com/scan">shippabel.com/scan</a>. You'll get a detailed report of everything Google Play requires that your app doesn't have yet.</p>
+<h2>Sources</h2>
 
-<p>Typical Claude Code projects score 60-85/100 on first scan — good foundation, but missing store-specific requirements.</p>
+<ul>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9859455" target="_blank" rel="noopener noreferrer">Google Play Console Help: prepare your app for review</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">Google Play Console Help: testing requirements for new personal developer accounts</a></li>
+</ul>
 
-<h3>2. Auto-fix and wrap</h3>
-<p>If your app is a Vite web app, which many AI tools produce, Shippabel wraps it as a native Android app automatically. Expo apps are built as they are. Next.js and Nuxt apps need a static export first. The free check tells you which kind you have.</p>
-
-<h3>3. Generate store assets</h3>
-<p>AI writes your store listing (Shippabel uses Claude for this — fitting, right?). It reads your code, your README, and your package.json to understand what your app does, then writes optimized store copy.</p>
-
-<h3>4. Build and ship</h3>
-<p>One-click cloud build that produces a signed Android App Bundle, then submits it to Google Play.</p>
-
-<h2>Why this matters</h2>
-
-<p>Claude Code is democratizing app creation. But the "last mile" — getting from working code to a published app — has been a blocker. Not because it's technically hard, but because it involves dozens of steps across GitHub, build tooling, Google Play Console, and your code.</p>
-
-<p>Shippabel automates every single one of those steps.</p>
-
-<h2>One rule that catches first-time publishers</h2>
-
-<p>If you created your Google Play developer account as a personal account after November 2023, Google requires a closed test with at least 12 testers for 14 days before you can release your app publicly. That adds about two weeks to a first launch. <a href="https://shippabel.com/blog/google-play-12-testers-rule">Here is how the rule works and how to get through it</a>.</p>
-
-<p><a href="https://shippabel.com/scan">Check your Claude Code app for free →</a></p>
+<p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
 `,
   },
   {
     slug: "vibe-coding-publish-app",
     title: "Vibe coding: how to publish your first app to Google Play",
-    excerpt: "You built an app using AI. You're not a developer. You don't know what Android Studio is. This guide is for you — plain language, no jargon, start to finish.",
+    excerpt: "You built an app with an AI tool and you are not a developer. The whole way to Google Play in plain words, with the waits and the costs.",
     category: "Beginner",
-    readTime: "9 min read",
+    readTime: "5 min read",
     date: "2026-04-02",
-    updated: "2026-11-02",
+    updated: "2026-12-07",
     related: ["how-much-does-it-cost-to-publish-an-app", "google-play-developer-account-setup", "google-play-12-testers-rule"],
     content: `
-<p>You had an idea for an app. You used an AI tool — maybe <strong>Cursor, Bolt, Lovable, Claude Code, ChatGPT, or Base44</strong> — and you actually built it. It works. It's real. That's amazing.</p>
+<p><strong>The short answer:</strong> you need your app's code on GitHub, a Google Play developer account ($25 once), a store page and a signed Android file. Shippabel does the technical parts for $99. Plan on about three weeks for a first launch on a new personal account, mostly because Google asks for a two-week test.</p>
 
-<p>Now you want to put it on Google Play so other people can download it. But you have no idea where to start. You're not a developer. You don't know what Android Studio is. The word "terminal" makes you nervous.</p>
-
-<p><strong>This guide is for you.</strong></p>
-
-<h2>What "publishing an app" actually means</h2>
-
-<p>Right now, your app lives on your computer (or in the cloud). Publishing means:</p>
+<h2>What does publishing mean?</h2>
 
 <ol>
-<li><strong>Preparing your app</strong> — making sure it meets all the rules Google Play has</li>
-<li><strong>Creating a store page</strong> — the page people see when they find your app</li>
-<li><strong>Building a special version</strong> — turning your code into a file Google Play can accept (a signed AAB)</li>
-<li><strong>Submitting for review</strong> — Google checks your app before allowing it</li>
-<li><strong>Going live</strong> — your app appears on Google Play and people can download it</li>
+<li><strong>Getting ready:</strong> making sure your app follows Google Play's rules.</li>
+<li><strong>A store page:</strong> the name, text and pictures people see.</li>
+<li><strong>Building:</strong> turning your code into a file Google Play accepts.</li>
+<li><strong>Testing:</strong> you, and sometimes 12 others, try it first.</li>
+<li><strong>Review and release:</strong> Google checks it, then people can download it.</li>
 </ol>
 
-<h2>What you need (and what it costs)</h2>
+<h2>Start with your tool</h2>
 
-<h3>Google Play Store</h3>
+<p>What you have to do first depends on what made your app:</p>
+
 <ul>
-<li><strong>Google Play Developer account:</strong> $25 one-time — sign up at play.google.com/console</li>
-<li>Usually approved within hours</li>
-<li>You just need a Google account</li>
+<li><a href="https://shippabel.com/blog/publish-lovable-app">Lovable</a></li>
+<li><a href="https://shippabel.com/blog/publish-bolt-app-to-google-play">Bolt</a></li>
+<li><a href="https://shippabel.com/blog/publish-google-ai-studio-app-to-google-play">Google AI Studio</a></li>
+<li><a href="https://shippabel.com/blog/publish-cursor-app-to-google-play">Cursor</a></li>
+<li><a href="https://shippabel.com/blog/publish-claude-code-app">Claude Code</a></li>
+<li><a href="https://shippabel.com/blog/publish-chatgpt-built-app">ChatGPT</a></li>
+<li><a href="https://shippabel.com/blog/publish-replit-app-to-google-play">Replit</a></li>
+<li><a href="https://shippabel.com/blog/publish-v0-app-to-google-play">v0</a></li>
+<li><a href="https://shippabel.com/blog/publish-base44-app">Base44</a></li>
 </ul>
 
-<h3>Shippabel</h3>
+<h2>What does it cost?</h2>
+
+<table>
+<tr><td>Google Play developer account</td><td>$25 once</td></tr>
+<tr><td>The check</td><td>Free</td></tr>
+<tr><td>Publishing one app with Shippabel</td><td>$99 once</td></tr>
+</table>
+
+<p>Some AI tools need a paid plan before they hand over your code. The <a href="https://shippabel.com/blog/how-much-does-it-cost-to-publish-an-app">cost guide</a> has the whole picture, including Apple.</p>
+
+<h2>The steps</h2>
+
+<ol>
+<li>Put your code on GitHub, a free place where code is stored.</li>
+<li>Paste the link into the <a href="https://shippabel.com/scan">free check</a>.</li>
+<li>Fix what it finds. Shippabel changes settings for you when you say so, and explains the rest in plain words.</li>
+<li>Choose your store text and add screenshots.</li>
+<li>Create the app in Google's Play Console and connect your account. We walk you through it.</li>
+<li>Press build. The finished app lands in your internal testing track, where you can try it on your phone.</li>
+<li>Run the <a href="https://shippabel.com/blog/google-play-12-testers-rule">closed test</a> if Google asks for it, then release from Play Console.</li>
+</ol>
+
+<h2>Sources</h2>
+
 <ul>
-<li><strong>Scanning:</strong> Free — check as many apps as you want</li>
-<li><strong>Publishing:</strong> $99 one-time — includes everything: auto-fix, store page, screenshots, build, submit</li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/6112435" target="_blank" rel="noopener noreferrer">Google Play Console Help: get started with Play Console</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">Google Play Console Help: testing requirements for new personal developer accounts</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9859751" target="_blank" rel="noopener noreferrer">Google Play Console Help: publish your app</a></li>
 </ul>
-
-<p><strong>Total to go live: about $124.</strong> No yearly fees.</p>
-
-<h2>The step-by-step process</h2>
-
-<h3>Step 1: Put your code on GitHub (5 minutes)</h3>
-<p>GitHub is like Google Drive for code. Most AI tools already put your code there. If not, you'll need to create a free account at github.com and upload your project.</p>
-
-<h3>Step 2: Check your app (30 seconds)</h3>
-<p>Go to <a href="https://shippabel.com/scan">shippabel.com/scan</a> and paste your GitHub link. You'll get a score from 0-100 showing how ready your app is, plus a list of everything that needs fixing.</p>
-
-<h3>Step 3: Fix problems (1 click)</h3>
-<p>Most problems can be fixed automatically. Click "Auto-fix" and Shippabel updates your code directly. No terminal, no config files, no copy-pasting.</p>
-
-<h3>Step 4: Write your store page (2 minutes)</h3>
-<p>Your "store page" is what people see when they find your app. It includes your app's name, short description, and full description. Shippabel's AI writes 3 versions for you — pick the one you like.</p>
-
-<h3>Step 5: Create screenshots (5 minutes)</h3>
-<p>Take screenshots of your app on your phone. Upload them to Shippabel, and we frame them in professional Android phone mockups with captions.</p>
-
-<h3>Step 6: Publish (1 click + wait)</h3>
-<p>Click "Start build." Shippabel builds your app in the cloud and submits it to Google Play. Google usually reviews new apps in a few hours to a few days.</p>
-
-<h2>That's it</h2>
-
-<p>Total time: about <strong>30 minutes of your time</strong>, plus a few hours to a few days for Google's review.</p>
-
-<p>Total cost: <strong>$124</strong> (Google Play $25 one-time + Shippabel $99).</p>
-
-<p>No coding. No terminal. No Android Studio. No developer jargon.</p>
-
-<p><strong>You built an app with AI. Now publish it with AI.</strong></p>
-
-<h2>One rule that catches first-time publishers</h2>
-
-<p>If you created your Google Play developer account as a personal account after November 2023, Google requires a closed test with at least 12 testers for 14 days before you can release your app publicly. That adds about two weeks to a first launch. <a href="https://shippabel.com/blog/google-play-12-testers-rule">Here is how the rule works and how to get through it</a>.</p>
 
 <p><a href="https://shippabel.com/scan">Check your app for free →</a></p>
 `,

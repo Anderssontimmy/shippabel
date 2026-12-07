@@ -1,10 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { blogPosts } from "./blog-data";
+import { guarantee } from "./guarantee";
 import { landingCopy } from "./landingCopy";
+import { pricingCopy, scanCopy } from "./pageCopy";
 import { buildSitemap, prerenderPages, renderPage, withBrand, type PrerenderPage } from "./seo";
 
 const pages = prerenderPages();
+const escaped = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const template = readFileSync("index.html", "utf8");
 const home = pages.find((p) => p.path === "/")!;
 const ldTypes = (page: PrerenderPage) => page.jsonLd.map((j) => (j as { "@type": string })["@type"]);
@@ -97,6 +100,22 @@ describe("the plain HTML a crawler without JavaScript reads", () => {
     }
     expect(html).toContain(landingCopy.price.line);
     expect(html).toContain(landingCopy.price.promise);
+  });
+
+  it("gives the pricing page and the check page their own words, the same ones the visitor reads", () => {
+    const pricing = pages.find((p) => p.path === "/pricing")!.content!;
+    for (const plan of pricingCopy.plans) {
+      for (const text of [plan.name, plan.price, plan.description, ...plan.features]) expect(pricing).toContain(escaped(text));
+    }
+    for (const need of pricingCopy.needs) expect(pricing).toContain(escaped(need));
+    expect(pricing).toContain(escaped(pricingCopy.uploadNote));
+    expect(pricing).toContain(escaped(guarantee.headline));
+
+    const check = pages.find((p) => p.path === "/scan")!.content!;
+    for (const text of [scanCopy.headline, scanCopy.intro, scanCopy.readOnly, ...scanCopy.checks.flatMap((c) => [c.question, c.why])]) {
+      expect(check).toContain(escaped(text));
+    }
+    for (const content of [pricing, check]) expect(content.match(/<h1>/g)).toHaveLength(1);
   });
 
   it("keeps the old claims out of the front page's HTML", () => {

@@ -124,6 +124,7 @@ export const BlogPost = () => {
           prose-p:text-surface-600 prose-p:leading-relaxed
           prose-li:text-surface-600
           prose-strong:text-surface-900
+          prose-pre:whitespace-pre-wrap prose-pre:text-base
           prose-a:text-primary-700 prose-a:underline prose-a:underline-offset-3
         "
         dangerouslySetInnerHTML={{ __html: post.content }}
@@ -132,7 +133,7 @@ export const BlogPost = () => {
       {/* CTA */}
       <div className="on-blue mt-16 rounded-xl bg-primary-600 p-8 text-center text-white">
         <h2 className="text-xl font-bold mb-2">Ready to try it yourself?</h2>
-        <p className="mb-6">Shippabel handles everything mentioned in this guide — automatically.</p>
+        <p className="mb-6">The check is free and says, in plain words, what is in the way for your app.</p>
         <Link to="/scan" className={sunCta}>
           Check my app for free <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Link>

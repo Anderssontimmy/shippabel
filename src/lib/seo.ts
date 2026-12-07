@@ -3,7 +3,9 @@
 // Kept in TypeScript so it is tested like the rest of the site, and so the front page's text comes from the same place
 // the page reads it from (landingCopy).
 import { blogPosts, formatPostDate, type BlogPost } from "./blog-data";
+import { guarantee } from "./guarantee";
 import { landingCopy } from "./landingCopy";
+import { pricingCopy, scanCopy } from "./pageCopy";
 
 export const SITE = "https://shippabel.com";
 export const SITE_NAME = "Shippabel";
@@ -130,6 +132,27 @@ ${faqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join("
 <p><a href="${SITE}/scan">Check my app now</a></p>`;
 };
 
+const list = (items: string[]) => `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+
+const pricingContent = () => `<h1>${escapeHtml(pricingCopy.headline)}</h1>
+<p>${escapeHtml(pricingCopy.intro)}</p>
+${pricingCopy.plans.map((p) => `<h2>${escapeHtml(p.name)}: ${escapeHtml(p.price)} ${escapeHtml(p.period)}</h2>
+<p>${escapeHtml(p.description)}</p>
+${list(p.features)}`).join("\n")}
+<h2>${escapeHtml(pricingCopy.needsTitle)}</h2>
+${list(pricingCopy.needs)}
+<p>${escapeHtml(pricingCopy.uploadNote)} (<a href="${pricingCopy.rulesUrl}">Google's rules</a>).</p>
+<p>${escapeHtml(guarantee.headline)} ${escapeHtml(guarantee.detail)}</p>
+<p><a href="${SITE}/scan">Check my app</a></p>`;
+
+const scanContent = () => `<h1>${escapeHtml(scanCopy.headline)}</h1>
+<p>${escapeHtml(scanCopy.intro)}</p>
+<p>${escapeHtml(scanCopy.readOnly)}</p>
+<h2>${escapeHtml(scanCopy.checksTitle)}</h2>
+<ul>${scanCopy.checks.map((c) => `<li>${escapeHtml(c.question)} ${escapeHtml(c.why)}</li>`).join("")}</ul>
+<p>${escapeHtml(scanCopy.storage)}</p>
+<p><a href="${SITE}/blog">Guides: how to publish your app</a></p>`;
+
 const postContent = (post: BlogPost) => `<article><h1>${escapeHtml(post.title)}</h1>
 <p>Published <time datetime="${post.date}">${formatPostDate(post.date)}</time>. Updated <time datetime="${post.updated}">${formatPostDate(post.updated)}</time>.</p>
 ${post.content}</article>`;
@@ -150,6 +173,7 @@ export const prerenderPages = (posts: BlogPost[] = blogPosts): PrerenderPage[] =
     description:
       "Check if your app is ready for Google Play in 30 seconds. Paste your GitHub link and get a report with the problems, the fixes and a readiness score.",
     canonical: `${SITE}/scan`,
+    content: scanContent(),
     jsonLd: [],
   },
   {
@@ -171,6 +195,7 @@ export const prerenderPages = (posts: BlogPost[] = blogPosts): PrerenderPage[] =
     title: "Pricing — Shippabel",
     description: "Free scan. $99 to publish one app. $179 for unlimited apps. No subscription, no hidden fees.",
     canonical: `${SITE}/pricing`,
+    content: pricingContent(),
     jsonLd: [],
   },
   {
