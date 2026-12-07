@@ -3,6 +3,8 @@ import { ArrowRight, Clock, Calendar } from "lucide-react";
 import { blogPosts, formatPostDate } from "@/lib/blog-data";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { ScanField } from "@/components/ScanField";
+import { PageBand } from "@/components/PageBand";
+import { bandTitle, primaryCta, sunCta } from "@/components/ui/styles";
 
 export const BlogIndex = () => {
   useDocumentHead({
@@ -10,31 +12,32 @@ export const BlogIndex = () => {
     description: "Step-by-step guides for getting your AI-built app on Google Play. No technical knowledge required.",
   });
   return (
-    <div className="mx-auto max-w-4xl px-6 py-16 sm:py-24">
-      <div className="text-center mb-16">
-        <h1 className="text-3xl sm:text-4xl font-semibold text-surface-900 mb-4">
-          Learn how to publish your app
-        </h1>
-        <p className="text-lg text-surface-500 max-w-2xl mx-auto">
-          Step-by-step guides for getting your AI-built app on Google Play.
-          No technical knowledge required.
-        </p>
-      </div>
+    <>
+    <PageBand width="max-w-4xl">
+      <h1 className={bandTitle}>
+        Learn how to publish your app
+      </h1>
+      <p className="mt-4 max-w-2xl text-lg">
+        Step-by-step guides for getting your AI-built app on Google Play.
+        No technical knowledge required.
+      </p>
+    </PageBand>
 
-      <div className="space-y-6">
+    <div className="mx-auto max-w-4xl px-6 py-12 sm:py-16">
+      <div className="space-y-5">
         {blogPosts.map((post) => (
           <Link key={post.slug} to={`/blog/${post.slug}`}>
-            <article className="group rounded-2xl border border-surface-200 bg-white p-6 sm:p-8 hover:border-surface-300 hover:shadow-sm transition-all">
+            <article className="group rounded-xl border border-surface-200 bg-white p-6 sm:p-8 hover:border-primary-600 transition-colors">
               <div className="flex items-center gap-3 text-xs text-surface-500 mb-3">
-                <span className="bg-green-50 text-green-700 px-2 py-0.5 rounded-full font-medium">{post.category}</span>
+                <span className="bg-primary-50 text-primary-700 px-2 py-0.5 rounded-sm font-bold">{post.category}</span>
                 <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{post.readTime}</span>
                 <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{formatPostDate(post.date)}</span>
               </div>
-              <h2 className="text-xl font-semibold text-surface-900 mb-2 group-hover:text-green-700 transition-colors">
+              <h2 className="text-xl font-bold text-surface-900 mb-2 group-hover:text-primary-700 transition-colors">
                 {post.title}
               </h2>
               <p className="text-surface-500 text-sm leading-relaxed mb-4">{post.excerpt}</p>
-              <span className="text-sm font-medium text-green-700 flex items-center gap-1">
+              <span className="text-sm font-bold text-primary-700 flex items-center gap-1">
                 Read guide <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
               </span>
             </article>
@@ -43,16 +46,15 @@ export const BlogIndex = () => {
       </div>
 
       {/* CTA */}
-      <div className="mt-16 text-center rounded-2xl bg-surface-50 border border-surface-200 p-10">
-        <h2 className="text-xl font-semibold text-surface-900 mb-2">Ready to publish your app?</h2>
-        <p className="text-surface-500 text-sm mb-6">Check if your app is ready for Google Play - it's free and takes 30 seconds.</p>
-        <Link to="/scan">
-          <button className="inline-flex items-center gap-2 rounded-xl bg-surface-900 text-white px-7 py-3.5 text-sm font-medium hover:bg-surface-800 transition-colors">
-            Check my app for free <ArrowRight className="h-4 w-4" />
-          </button>
+      <div className="mt-16 text-center rounded-xl bg-kraft p-10">
+        <h2 className="text-xl font-bold text-surface-900 mb-2">Ready to publish your app?</h2>
+        <p className="text-surface-900 mb-6">Check if your app is ready for Google Play - it's free and takes 30 seconds.</p>
+        <Link to="/scan" className={primaryCta}>
+          Check my app for free <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Link>
       </div>
     </div>
+    </>
   );
 };
 
@@ -71,28 +73,28 @@ export const BlogPost = () => {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16 text-center">
         <h1 className="text-2xl font-semibold text-surface-900 mb-4">Article not found</h1>
-        <Link to="/blog" className="text-green-700 hover:text-green-800">← Back to all guides</Link>
+        <Link to="/blog" className="text-primary-700 underline">← Back to all guides</Link>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+    <>
+    <PageBand width="max-w-3xl">
       {/* Where the reader is, and the way back */}
-      <nav aria-label="Breadcrumb" className="mb-8 text-sm text-surface-500">
+      <nav aria-label="Breadcrumb" className="mb-8 text-sm">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <li><Link to="/" className="hover:text-surface-700 transition-colors">Home</Link></li>
+          <li><Link to="/" className="underline underline-offset-3">Home</Link></li>
           <li aria-hidden="true">/</li>
-          <li><Link to="/blog" className="hover:text-surface-700 transition-colors">Guides</Link></li>
+          <li><Link to="/blog" className="underline underline-offset-3">Guides</Link></li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page" className="text-surface-700">{post.title}</li>
+          <li aria-current="page">{post.title}</li>
         </ol>
       </nav>
 
       {/* Header */}
-      <div className="mb-10">
-        <div className="flex items-center gap-3 text-xs text-surface-500 mb-4">
-          <span className="bg-green-50 text-green-700 px-2 py-0.5 rounded-full font-medium">{post.category}</span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs mb-4">
+          <span className="bg-marigold text-surface-900 px-2 py-0.5 rounded-sm font-bold">{post.category}</span>
           <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{post.readTime}</span>
           <span className="flex items-center gap-1">
             <Calendar className="h-3 w-3" />
@@ -100,13 +102,15 @@ export const BlogPost = () => {
           </span>
           <time dateTime={post.updated}>Updated {formatPostDate(post.updated)}</time>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-semibold text-surface-900 leading-tight mb-4">{post.title}</h1>
-        <p className="text-lg text-surface-500">{post.excerpt}</p>
-      </div>
+        <h1 className={`${bandTitle} mb-4`}>{post.title}</h1>
+        <p className="text-lg leading-relaxed">{post.excerpt}</p>
+    </PageBand>
+
+    <div className="mx-auto max-w-3xl px-6 py-10 sm:py-14">
 
       {/* Nearly all visitors arrive on a guide from search, so the first step is here, not only at the end */}
-      <aside aria-label="Check your own app" className="mb-10 rounded-2xl border border-surface-200 bg-surface-50 p-5 sm:p-6">
-        <p className="text-base font-semibold text-surface-900">Is your app ready for Google Play?</p>
+      <aside aria-label="Check your own app" className="mb-10 rounded-xl border border-surface-200 bg-white p-5 sm:p-6">
+        <p className="text-base font-bold text-surface-900">Is your app ready for Google Play?</p>
         <p className="mt-1 text-sm text-surface-600">Paste your GitHub link. The free check takes about 30 seconds.</p>
         <ScanField location="blog_top" className="mt-4" />
       </aside>
@@ -120,19 +124,16 @@ export const BlogPost = () => {
           prose-p:text-surface-600 prose-p:leading-relaxed
           prose-li:text-surface-600
           prose-strong:text-surface-900
-          prose-a:text-green-700 prose-a:no-underline hover:prose-a:underline
+          prose-a:text-primary-700 prose-a:underline prose-a:underline-offset-3
         "
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
 
       {/* CTA */}
-      <div className="mt-16 rounded-2xl bg-green-50 border border-green-200 p-8 text-center">
-        <h2 className="text-xl font-semibold text-surface-900 mb-2">Ready to try it yourself?</h2>
-        <p className="text-surface-500 text-sm mb-6">Shippabel handles everything mentioned in this guide — automatically.</p>
-        <Link
-          to="/scan"
-          className="inline-flex items-center gap-2 rounded-xl bg-green-700 text-white px-7 py-3.5 text-sm font-medium hover:bg-green-800 transition-colors"
-        >
+      <div className="on-blue mt-16 rounded-xl bg-primary-600 p-8 text-center text-white">
+        <h2 className="text-xl font-bold mb-2">Ready to try it yourself?</h2>
+        <p className="mb-6">Shippabel handles everything mentioned in this guide — automatically.</p>
+        <Link to="/scan" className={sunCta}>
           Check my app for free <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Link>
       </div>
@@ -142,7 +143,7 @@ export const BlogPost = () => {
         <h3 className="text-lg font-semibold text-surface-900 mb-6">More guides</h3>
         <div className="space-y-3">
           {post.related.flatMap((related) => blogPosts.find((p) => p.slug === related) ?? []).map((p) => (
-            <Link key={p.slug} to={`/blog/${p.slug}`} className="block rounded-xl border border-surface-200 p-4 hover:border-surface-300 transition-colors">
+            <Link key={p.slug} to={`/blog/${p.slug}`} className="block rounded-xl border border-surface-200 bg-white p-4 hover:border-primary-600 transition-colors">
               <h4 className="font-medium text-surface-900 text-sm">{p.title}</h4>
               <p className="text-xs text-surface-500 mt-1">{p.readTime}</p>
             </Link>
@@ -150,5 +151,6 @@ export const BlogPost = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };

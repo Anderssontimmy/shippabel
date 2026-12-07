@@ -1,41 +1,52 @@
 # Design
 
-## Theme
+## Theme: "Parcel"
 
-Light, warm-neutral, quiet. Scene: a non-technical founder on a laptop in their living room in the evening, nervous about a bureaucratic process. A bright, calm, uncluttered surface lowers the temperature. No dark mode (the audience associates dark UIs with "developer tools", our anti-reference).
+Your app, wrapped, addressed and sent. The idea explains the service to someone who has never published anything: you hand over a parcel, we get it to the stores. Light only. Scene: a non-technical person on a laptop in the evening, nervous about a bureaucratic process; a clear, bright, physical picture lowers the temperature. No dark mode (this audience reads dark UIs as "developer tools", our anti-reference).
 
 ## Color
 
-Strategy: **Restrained.** Warm-tinted neutrals carry the surface; green is the single accent and always means "forward / done". Indigo appears only in small structural details (focus rings, links inside the app), never as a competing accent.
+Strategy: **Committed.** One cobalt blue carries whole bands (header, hero, page mastheads, closing). Values live in `src/index.css` (`@theme`).
 
-- Surface neutrals: slate ramp (`surface-50 … 950`), page background `#ffffff` / `surface-50` sections.
-- Accent (action + success): green — primary buttons `green-600`, hover `green-500`, tints `green-50/100` for confirmation surfaces. Guarantee text `green-700`+ on white (AA).
-- Support states: `warning #f59e0b` (amber, "needs your attention"), `danger #ef4444` (red, reserved for true failures; always paired with a recovery action).
-- Never `#000`; darkest ink is `surface-900 #0f172a`.
-- Text contrast floor: meaningful text ≥ `surface-500` on white; `surface-400` only for genuinely decorative micro-labels.
+- **Blue** (`primary-600`, rgb 3 86 224, the backdrop of the parcel photo): bands, buttons on paper, links (`primary-700`), the footer's deep blue is `primary-900`.
+- **Marigold** (`marigold`): the one action on a blue band and inside the link field, ink text on it. Also "We'll publish it."
+- **Kraft** (`kraft`): the parcel itself; the price band and closing boxes. Ink text only.
+- **Paper** (`surface-50`) behind everything else; `white` is a warm off-white. Ink is `surface-900`. Never `#000` / `#fff`.
+- **Green** means "done" or "passed", nothing else. Amber = needs attention. Red = true failure, always with a way forward.
+- Text contrast floor: `surface-500` on paper; `surface-300/400` never carry text.
 
 ## Typography
 
-- Body: Inter, 14–16px, line-height 1.6, max 65–75ch.
-- Display: Plus Jakarta Sans (`.font-display`), for page titles and landing headlines only.
-- Scale contrast ≥ 1.25 between steps; hierarchy via size + weight (600/700/800), not color alone.
-- Numbers that matter (score, price) get to be big; everything else stays modest.
+- Display: **Archivo**, expanded (`font-stretch` 122% on h1/h2, 110% on h3), weight 900 for marketing headlines.
+- Text: **Atkinson Hyperlegible Next**, designed to be easy to read, which is the point of the product.
+- Both have width-matched fallbacks in `src/index.css` so headlines do not rewrap on load.
+
+## Shapes
+
+Parcels and labels have nearly square corners (4 to 8px, set by the radius tokens). Full circles only for postmarks, dots and avatars.
+
+- **Shipping label**: white box, 2px ink rules, a barcode (`.barcode`, decoration only). Used for the address on the parcel and the price.
+- **Postmark**: step number in a double ring (solid + dashed), joined by a dashed tracking line.
+- **Logo**: a taped parcel (`src/components/Logo.tsx`, same shapes in `public/favicon.svg`).
 
 ## Components
 
-- **Button**: solid `surface-900` for in-app primaries, solid `green-600` for funnel/checkout primaries, `secondary` bordered white, `ghost` text-only. Radius `rounded-xl`. One primary per screen.
-- **Card**: white, 1px `surface-200` border, `rounded-2xl`, used sparingly — steps and forms, not decoration. Never nested.
-- **Step rail (ShipFlowBar)**: the persistent "where am I" spine of the app; green = done, dark = current, gray = later.
-- **Toasts**: bottom-right, tinted surface + icon, auto-dismiss; errors persist longer.
-- **Badges**: tinted pill (`green-50/green-700` etc.), never saturated fills.
+- **Buttons** (`src/components/ui`): `primaryCta` / Button primary = blue, `sunCta` = marigold (blue bands), secondary = bordered white, ghost = text. One primary per screen.
+- **PageBand**: the blue masthead public pages open with.
+- **Card**: white, 1px `surface-200` border, used sparingly. Never nested.
+- **Step rail (ShipFlowBar)**: the persistent "where am I" spine of the app.
+- Anything focused is ringed in blue on paper and marigold inside `.on-blue`.
+
+## Imagery
+
+One photograph: the parcel (`src/assets/parcel.webp`, AI-generated). Its label is real text laid over it. Example apps shown anywhere are made up and say so. No stock people.
 
 ## Motion
 
-Purposeful and brief: 200–500ms, ease-out. Entrance fade-ups on landing, score-fill on scan results, nothing looping except genuine progress indicators. Respect `prefers-reduced-motion` (MotionConfig reducedMotion="user" is set globally).
+Purposeful and brief: 200 to 500ms, ease-out. The example phone in "How it goes" is the one looping thing. Respect `prefers-reduced-motion`.
 
 ## Layout
 
-- Narrow, single-column task pages (`max-w-3xl/4xl`) — the flow is linear, the layout should be too.
-- Landing uses wider `max-w-6xl` with alternating white / `surface-50`(warm) bands for rhythm.
-- Spacing rhythm: generous section padding (py-16/24 marketing, py-8/16 app), tight inside components.
-- Mobile-first: every funnel step must work one-handed on a phone.
+- App and reading pages: narrow single column (`max-w-3xl/4xl`).
+- Front page: `max-w-6xl`, bands alternate blue, paper, kraft for rhythm. At most five sections.
+- Mobile first: every step must work one-handed on a phone.

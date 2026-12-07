@@ -311,7 +311,7 @@ export const Dashboard = () => {
       {!hasApps && !loadError && (
         <Card className="text-center py-14 px-6">
           <div className="h-14 w-14 rounded-2xl bg-green-50 flex items-center justify-center mx-auto mb-5">
-            <Rocket className="h-7 w-7 text-green-600" />
+            <Rocket className="h-7 w-7 text-primary-600" />
           </div>
           <h2 className="text-lg font-semibold text-surface-900 mb-2">No apps yet</h2>
           <p className="text-sm text-surface-500 mb-8 max-w-sm mx-auto">

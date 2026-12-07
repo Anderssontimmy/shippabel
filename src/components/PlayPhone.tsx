@@ -23,7 +23,7 @@ const CHECK_ROWS = [
 
 const CheckingScreen = () => (
   <div className="flex h-full flex-col px-5 pt-8">
-    <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-green-500 to-emerald-700">
+    <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-primary-600">
       <Rocket aria-hidden="true" className="h-5 w-5 text-white" />
     </div>
     <p className="mt-3 text-center text-[1.15em] font-bold text-gray-900">Checking your app</p>
@@ -117,7 +117,7 @@ const PublishingScreen = () => (
     <p className="mt-4 text-[1.15em] font-bold text-gray-900">Sending to both stores</p>
     <div className="mt-3 h-1.5 w-3/5 overflow-hidden rounded-full bg-gray-100">
       <motion.div
-        className="h-full rounded-full bg-green-600"
+        className="h-full rounded-full bg-primary-600"
         initial={{ width: "8%" }}
         animate={{ width: "96%" }}
         transition={{ duration: 1.9, ease: "easeInOut" }}
@@ -151,7 +151,7 @@ const LiveScreen = () => (
       <div className="flex items-center gap-3">
         <div
           aria-hidden="true"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-green-500 to-emerald-700 text-[1.5em] font-bold text-white shadow-sm"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-600 text-[1.5em] font-bold text-white shadow-sm"
         >
           D
         </div>
@@ -209,7 +209,7 @@ const LiveScreen = () => (
 
 // ---------- Confetti (stage 3 payoff) ----------
 
-const CONFETTI_COLORS = ["#16a34a", "#4ade80", "#6366f1", "#f59e0b", "#ec4899"];
+const CONFETTI_COLORS = ["#0356e0", "#f9bd3b", "#d9b48a", "#16a34a", "#ec4899"];
 
 const Confetti = () => (
   <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-visible">
@@ -280,7 +280,7 @@ const PlayPhone = () => {
       <div
         aria-hidden="true"
         className="absolute -inset-10 -z-10 rounded-full"
-        style={{ background: "radial-gradient(closest-side, rgba(34,197,94,0.14), transparent 70%)" }}
+        style={{ background: "radial-gradient(closest-side, rgba(3,86,224,0.16), transparent 70%)" }}
       />
 
       <motion.div

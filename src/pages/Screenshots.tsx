@@ -372,7 +372,7 @@ export const Screenshots = () => {
             ].map((tab) => (
               <button key={tab.id} onClick={() => setActiveTab(tab.id)}
                 className={`flex-1 flex flex-col items-center gap-0.5 py-2.5 text-xs font-medium cursor-pointer border-b-2 transition-colors ${
-                  activeTab === tab.id ? "border-indigo-500 text-indigo-600" : "border-transparent text-surface-500 hover:text-gray-600"
+                  activeTab === tab.id ? "border-primary-500 text-primary-600" : "border-transparent text-surface-500 hover:text-gray-600"
                 }`}>
                 <tab.icon className="h-3.5 w-3.5" />
                 {tab.label}
@@ -386,7 +386,7 @@ export const Screenshots = () => {
             {activeTab === "device" && (
               <>
                 <button onClick={() => addPhone(0, 45)}
-                  className="w-full border border-gray-200 rounded-lg p-4 hover:border-indigo-300 hover:bg-indigo-50/30 cursor-pointer transition-colors active:scale-95 flex items-center gap-3">
+                  className="w-full border border-gray-200 rounded-lg p-4 hover:border-primary-300 hover:bg-primary-50/30 cursor-pointer transition-colors active:scale-95 flex items-center gap-3">
                   <div style={{ width: 28 }}><PhoneFrame width={28} compact /></div>
                   <div className="text-left">
                     <div className="text-sm font-semibold text-gray-700">+ Add screenshot</div>
@@ -401,7 +401,7 @@ export const Screenshots = () => {
                       const input = document.createElement("input"); input.type = "file"; input.accept = "image/*";
                       input.onchange = (e) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) updatePhone(selected!.id, { screenshotUrl: trackObjectUrl(f) }); };
                       input.click();
-                    }} className="w-full text-xs bg-indigo-50 text-indigo-600 rounded-lg px-3 py-2 hover:bg-indigo-100 cursor-pointer font-medium">
+                    }} className="w-full text-xs bg-primary-50 text-primary-600 rounded-lg px-3 py-2 hover:bg-primary-100 cursor-pointer font-medium">
                       {selectedPhone.screenshotUrl ? "Change image" : "Add image"}
                     </button>
                     <div><label className="text-xs text-surface-500">Rotation</label>
@@ -413,7 +413,7 @@ export const Screenshots = () => {
                         {["#1d1d1f", "#f5f5f7", "#4a4a4c", "#1f4e79", "#8b5e3c", "#b91c1c"].map((c) => (
                           <button key={c} onClick={() => updatePhone(selected!.id, { frameColor: c })}
                             aria-label={`Frame color ${c}`}
-                            className={`h-5 w-5 rounded-full border-2 cursor-pointer ${selectedPhone.frameColor === c ? "border-indigo-500" : "border-gray-200"}`} style={{ background: c }} />
+                            className={`h-5 w-5 rounded-full border-2 cursor-pointer ${selectedPhone.frameColor === c ? "border-primary-500" : "border-gray-200"}`} style={{ background: c }} />
                         ))}
                       </div>
                     </div>
@@ -429,7 +429,7 @@ export const Screenshots = () => {
             {/* Text tab */}
             {activeTab === "text" && (
               <>
-                <button onClick={addText} className="w-full border border-gray-200 rounded-lg px-4 py-3 text-left hover:border-indigo-300 hover:bg-indigo-50/30 cursor-pointer transition-colors">
+                <button onClick={addText} className="w-full border border-gray-200 rounded-lg px-4 py-3 text-left hover:border-primary-300 hover:bg-primary-50/30 cursor-pointer transition-colors">
                   <span className="text-sm font-semibold text-gray-700">+ Add heading</span>
                   <span className="text-xs text-surface-500 block">to Page {activePage + 1}</span>
                 </button>
@@ -456,7 +456,7 @@ export const Screenshots = () => {
                         {["#000000", "#ffffff", "#1d4ed8", "#dc2626", "#059669", "#7c3aed", "#ea580c"].map((c) => (
                           <button key={c} onClick={() => updateText(selected!.id, { color: c })}
                             aria-label={`Text color ${c}`}
-                            className={`h-5 w-5 rounded-full border cursor-pointer ${selectedText.color === c ? "border-indigo-500 border-2" : "border-gray-200"}`} style={{ background: c }} />
+                            className={`h-5 w-5 rounded-full border cursor-pointer ${selectedText.color === c ? "border-primary-500 border-2" : "border-gray-200"}`} style={{ background: c }} />
                         ))}
                       </div>
                     </div>
@@ -478,7 +478,7 @@ export const Screenshots = () => {
                     {["#ffffff", "#f0f0ff", "#f8fafc", "#fefce8", "#fef2f2", "#ecfdf5", "#eff6ff", "#fdf2f8", "#f5f3ff", "#000000", "#1e1b4b", "#0f172a"].map((c) => (
                       <button key={c} onClick={() => updatePage(activePage, (p) => ({ ...p, bgColor: c, bgGradient: null }))}
                         aria-label={`Background color ${c}`}
-                        className={`h-7 rounded-md border cursor-pointer transition-all ${page.bgColor === c && !page.bgGradient ? "ring-2 ring-indigo-400 ring-offset-1" : "border-gray-200 hover:border-gray-300"}`}
+                        className={`h-7 rounded-md border cursor-pointer transition-all ${page.bgColor === c && !page.bgGradient ? "ring-2 ring-primary-400 ring-offset-1" : "border-gray-200 hover:border-gray-300"}`}
                         style={{ background: c }} />
                     ))}
                   </div>
@@ -488,7 +488,7 @@ export const Screenshots = () => {
                   <div className="grid grid-cols-3 gap-1.5">
                     {GRADIENT_PRESETS.map((g) => (
                       <button key={g.label} onClick={() => updatePage(activePage, (p) => ({ ...p, bgGradient: g.value }))}
-                        className={`h-10 rounded-lg border cursor-pointer transition-all ${page.bgGradient === g.value ? "ring-2 ring-indigo-400 ring-offset-1" : "border-gray-200"}`}
+                        className={`h-10 rounded-lg border cursor-pointer transition-all ${page.bgGradient === g.value ? "ring-2 ring-primary-400 ring-offset-1" : "border-gray-200"}`}
                         style={{ background: g.value }}>
                         <span className="text-[8px] text-white/70 font-medium">{g.label}</span>
                       </button>
@@ -512,7 +512,7 @@ export const Screenshots = () => {
                 <div className="text-xs text-surface-500 font-medium mb-1">Page {pageIdx + 1}</div>
                 <div
                   ref={(el) => { pageRefs.current[pageIdx] = el; }}
-                  className={`relative select-none overflow-visible ${pageIdx === activePage ? "ring-2 ring-indigo-400 ring-offset-2" : ""}`}
+                  className={`relative select-none overflow-visible ${pageIdx === activePage ? "ring-2 ring-primary-400 ring-offset-2" : ""}`}
                   style={{ width: 323, aspectRatio: "9 / 16", background: pageBg(pg), boxShadow: "0 4px 20px rgba(0,0,0,0.1)" }}
                   onPointerDown={() => setActivePage(pageIdx)}
                   onClick={(e) => { if (e.target === e.currentTarget) setSelected(null); }}

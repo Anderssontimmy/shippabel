@@ -12,7 +12,7 @@ describe("Button", () => {
   it("applies primary variant by default", () => {
     render(<Button>Test</Button>);
     const btn = screen.getByRole("button");
-    expect(btn.className).toContain("bg-surface-900");
+    expect(btn.className).toContain("bg-primary-600");
   });
 
   it("applies secondary variant", () => {
