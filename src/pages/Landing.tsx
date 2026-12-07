@@ -173,9 +173,7 @@ export const Landing = () => {
             <Parcel />
           </div>
 
-          <p className="relative z-10 border-t border-white/25 py-5 text-sm">
-            Made for apps built with ChatGPT, Claude, Gemini, Cursor, Lovable, Bolt, Replit and v0.
-          </p>
+          <p className="relative z-10 border-t border-white/25 py-5 text-sm">{landingCopy.madeFor}</p>
         </div>
       </section>
 

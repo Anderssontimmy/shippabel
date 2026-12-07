@@ -86,6 +86,7 @@ describe("the plain HTML a crawler without JavaScript reads", () => {
     const html = home.content!;
     for (const line of landingCopy.headline) expect(html).toContain(line);
     expect(html).toContain(landingCopy.intro);
+    expect(html).toContain(landingCopy.madeFor);
     for (const s of landingCopy.steps) {
       expect(html).toContain(s.title);
       expect(html).toContain(s.body);

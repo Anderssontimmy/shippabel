@@ -112,10 +112,10 @@ export const articleJsonLd = (post: BlogPost) => {
 // ---------------------------------------------------------------------------
 
 const homeContent = () => {
-  const { headline, intro, steps, price, faqs } = landingCopy;
+  const { headline, intro, madeFor, steps, price, faqs } = landingCopy;
   return `<h1>${headline.map(escapeHtml).join(" ")}</h1>
 <p>${escapeHtml(intro)}</p>
-<p>Made for apps built with ChatGPT, Claude, Gemini, Cursor, Lovable, Bolt, Replit and v0.</p>
+<p>${escapeHtml(madeFor)}</p>
 <h2>How it goes</h2>
 <p>You do three things. We do the rest.</p>
 <ol>${steps.map((s) => `<li><h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.body)}</p></li>`).join("")}</ol>
