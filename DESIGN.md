@@ -27,7 +27,7 @@ Parcels and labels have nearly square corners (4 to 8px, set by the radius token
 
 - **Shipping label**: white box, 2px ink rules, a barcode (`.barcode`, decoration only). Used for the address on the parcel and the price.
 - **Postmark**: step number in a double ring (solid + dashed), joined by a dashed tracking line.
-- **Logo**: a taped parcel (`src/components/Logo.tsx`, same shapes in `public/favicon.svg`).
+- **Logo**: a taped box seen from the corner (`src/components/Logo.tsx`, same shapes in `public/favicon.svg`).
 
 ## Components
 

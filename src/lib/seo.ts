@@ -9,7 +9,7 @@ import { pricingCopy, scanCopy } from "./pageCopy";
 
 export const SITE = "https://shippabel.com";
 export const SITE_NAME = "Shippabel";
-const OG_IMAGE = `${SITE}/og-image.png`;
+const OG_IMAGE = `${SITE}/og-image.png?v=2`;
 const ORGANIZATION_ID = `${SITE}/#organization`;
 const TITLE_LIMIT = 60;
 
@@ -45,7 +45,7 @@ const organization = {
   "@id": ORGANIZATION_ID,
   name: SITE_NAME,
   url: SITE,
-  logo: `${SITE}/favicon.svg?v=2`,
+  logo: `${SITE}/favicon.svg?v=3`,
   contactPoint: { "@type": "ContactPoint", email: "hello@shippabel.com", contactType: "customer support" },
 };
 
