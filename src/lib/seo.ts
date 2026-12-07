@@ -45,7 +45,7 @@ const organization = {
   "@id": ORGANIZATION_ID,
   name: SITE_NAME,
   url: SITE,
-  logo: `${SITE}/favicon.svg`,
+  logo: `${SITE}/favicon.svg?v=2`,
   contactPoint: { "@type": "ContactPoint", email: "hello@shippabel.com", contactType: "customer support" },
 };
 
