@@ -174,7 +174,7 @@ const IssueCard = ({ issue, onFix, fixingId, canFix, conversionFirst }: { issue:
           )}
           {issue.auto_fixable && conversionFirst && (
             <p className="mt-3 text-xs font-medium text-surface-500">
-              We'll fix this automatically as soon as your app is made Google Play ready, in the green box above.
+              We'll fix this automatically as soon as your app is made Google Play ready, in the box above.
             </p>
           )}
           {issue.auto_fixable && !conversionFirst && canFix && (
@@ -483,7 +483,7 @@ export const ScanResults = () => {
             {scan.summary.info > 0 && <Badge severity="info">{scan.summary.info} nice to know</Badge>}
           </div>
           <div className="mt-4 flex flex-wrap gap-3 justify-center sm:justify-start">
-            {/* One primary action. When the app needs conversion, the green
+            {/* One primary action. When the app needs conversion, the offer
                 panel below IS the next step, so nothing competes with it here. */}
             {!scan.needs_conversion && isReady && id && (
               <Link to={`/app/${id}/listing`}>
@@ -522,10 +522,10 @@ export const ScanResults = () => {
 
       {/* Conversion CTA — for non-Expo projects */}
       {scan.needs_conversion && (
-        <div id="conversion-section" className="mb-8 rounded-2xl border border-green-200 bg-green-50 p-5 sm:p-8">
+        <div id="conversion-section" className="mb-8 rounded-2xl border-2 border-primary-600 bg-primary-50 p-5 sm:p-8">
           <div className="flex items-start gap-4">
-            <div className="hidden sm:flex h-12 w-12 rounded-2xl bg-green-100 items-center justify-center shrink-0">
-              <Rocket className="h-6 w-6 text-green-700" />
+            <div className="hidden sm:flex h-12 w-12 rounded-2xl bg-primary-600 items-center justify-center shrink-0">
+              <Rocket className="h-6 w-6 text-white" />
             </div>
             <div className="flex-1">
               <h2 className="text-lg font-semibold text-surface-900 mb-2">We can make your app store-ready</h2>
@@ -544,7 +544,7 @@ export const ScanResults = () => {
                       "We build it and upload it to Google Play",
                     ].map((benefit) => (
                       <li key={benefit} className="flex items-start gap-2">
-                        <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-green-700" />
+                        <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary-700" />
                         {benefit}
                       </li>
                     ))}

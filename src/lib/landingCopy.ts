@@ -3,6 +3,8 @@
 export const landingCopy = {
   headline: ["You built it.", "We'll publish it."],
   intro: "Made an app with an AI tool? We put it in the App Store and Google Play for you. You don't need to know anything technical.",
+  // Before adding a tool, check that its projects can actually be built: see supabase/functions/_shared/conversion.ts
+  madeFor: "Made for apps built with ChatGPT, Claude, Gemini, Google AI Studio, Cursor, Windsurf, Antigravity, Codex, GitHub Copilot, Lovable, Bolt, Rork, Replit and v0.",
   steps: [
     { title: "Paste your link", body: "We check your app for free and tell you, in plain words, what's in the way. It takes about 30 seconds." },
     { title: "Check your store page", body: "We fix the problems and write your app's page for the stores, with a name, a description and screenshots. You read it and change anything you like." },

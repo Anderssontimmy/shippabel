@@ -15,7 +15,7 @@ export const UpgradePrompt = ({ feature, description, benefits, compact = false,
   const { pathname } = useLocation();
   if (compact) {
     return (
-      <Link to="/pricing" className="inline-flex items-center gap-1.5 rounded-full bg-green-50 border border-green-200 px-3.5 py-2 text-xs font-medium text-green-700 hover:bg-green-100 transition-colors">
+      <Link to="/pricing" className="inline-flex items-center gap-1.5 rounded-lg bg-primary-50 border border-primary-200 px-3.5 py-2 text-xs font-bold text-primary-700 hover:bg-primary-100 transition-colors">
         <Sparkles className="h-3 w-3" />
         Unlock with Ship plan
       </Link>
@@ -36,13 +36,13 @@ export const UpgradePrompt = ({ feature, description, benefits, compact = false,
   return (
     <div className="rounded-2xl border border-surface-200 bg-white overflow-hidden">
       {/* Top accent */}
-      <div className="h-1 bg-gradient-to-r from-green-400 to-green-600" />
+      <div className="h-1 bg-primary-600" />
 
       <div className="px-8 py-10 sm:px-10 sm:py-12">
         <div className="max-w-md mx-auto text-center">
           {/* Icon */}
-          <div className="h-14 w-14 rounded-2xl bg-green-50 flex items-center justify-center mx-auto mb-5">
-            <Rocket className="h-7 w-7 text-green-600" />
+          <div className="h-14 w-14 rounded-2xl bg-primary-50 flex items-center justify-center mx-auto mb-5">
+            <Rocket className="h-7 w-7 text-primary-600" />
           </div>
 
           {/* Title */}
@@ -55,7 +55,7 @@ export const UpgradePrompt = ({ feature, description, benefits, compact = false,
           <div className="text-left space-y-3 mb-8">
             {displayBenefits.map((benefit) => (
               <div key={benefit} className="flex items-start gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-primary-600 mt-0.5 shrink-0" />
                 <span className="text-sm text-surface-700">{benefit}</span>
               </div>
             ))}

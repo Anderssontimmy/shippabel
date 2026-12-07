@@ -1,64 +1,123 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@theme {
-  --color-primary-50: #eef2ff;
-  --color-primary-100: #e0e7ff;
-  --color-primary-200: #c7d2fe;
-  --color-primary-300: #a5b4fc;
-  --color-primary-400: #818cf8;
-  --color-primary-500: #6366f1;
-  --color-primary-600: #4f46e5;
-  --color-primary-700: #4338ca;
-  --color-primary-800: #3730a3;
-  --color-primary-900: #312e81;
+/* Stand-ins as wide as the web fonts, so headlines do not rewrap when those arrive. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 500 900;
+  size-adjust: 127%;
+  ascent-override: 69%;
+  descent-override: 17%;
+}
 
-  --color-surface-50: #f8fafc;
-  --color-surface-100: #f1f5f9;
-  --color-surface-200: #e2e8f0;
-  --color-surface-300: #cbd5e1;
-  --color-surface-400: #94a3b8;
-  --color-surface-500: #64748b;
-  --color-surface-600: #475569;
-  --color-surface-700: #334155;
-  --color-surface-800: #1e293b;
-  --color-surface-900: #0f172a;
-  --color-surface-950: #020617;
+@font-face {
+  font-family: "Atkinson Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 99%;
+}
+
+/* "Parcel": your app, wrapped and sent. A cobalt blue that carries whole bands, marigold for the one action on
+   blue, kraft for the parcel itself, warm paper behind everything else. See DESIGN.md. */
+@theme {
+  --color-primary-50: oklch(0.97 0.016 262);
+  --color-primary-100: oklch(0.935 0.033 262);
+  --color-primary-200: oklch(0.875 0.065 262);
+  --color-primary-300: oklch(0.78 0.11 262);
+  --color-primary-400: oklch(0.67 0.17 262);
+  --color-primary-500: oklch(0.58 0.21 262);
+  --color-primary-600: rgb(3 86 224); /* the backdrop of the parcel photo; white on it is 6:1 */
+  --color-primary-700: oklch(0.45 0.2 262);
+  --color-primary-800: oklch(0.38 0.165 263);
+  --color-primary-900: oklch(0.3 0.12 264);
+
+  --color-marigold: oklch(0.85 0.16 80);
+  --color-marigold-dark: oklch(0.8 0.165 75);
+  --color-kraft: oklch(0.82 0.07 72);
+
+  --color-white: oklch(0.99 0.004 80);
+
+  /* neutrals: warm paper at the light end, blue ink at the dark end */
+  --color-surface-50: oklch(0.975 0.007 80);
+  --color-surface-100: oklch(0.952 0.01 80);
+  --color-surface-200: oklch(0.9 0.013 80);
+  --color-surface-300: oklch(0.82 0.018 80);
+  --color-surface-400: oklch(0.7 0.025 264);
+  --color-surface-500: oklch(0.51 0.035 264);
+  --color-surface-600: oklch(0.43 0.04 264);
+  --color-surface-700: oklch(0.36 0.045 264);
+  --color-surface-800: oklch(0.29 0.05 264);
+  --color-surface-900: oklch(0.22 0.05 264);
+  --color-surface-950: oklch(0.16 0.04 264);
 
   --color-success: #22c55e;
   --color-warning: #f59e0b;
   --color-danger: #ef4444;
+
+  --font-sans: "Atkinson Hyperlegible Next", "Atkinson Fallback", system-ui, sans-serif;
+  --font-display: "Archivo", "Archivo Fallback", system-ui, sans-serif;
+
+  /* parcels and labels have nearly square corners */
+  --radius-md: 0.25rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.75rem;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Every focusable thing gets a visible ring in the one accent color. It sits in the base layer,
-   so a deliberate outline-none (the landing search field draws its own ring) still wins. */
+/* Every focusable thing gets a visible ring: blue on paper, marigold on the blue bands (.on-blue). It sits in the
+   base layer, so a deliberate outline-none (the landing search field draws its own ring) still wins. */
 @layer base {
-  /* The color is set up front so it does not slide from the text color to green on elements that
-     transition colors. */
+  :root {
+    --focus: var(--color-primary-600);
+  }
+
+  /* The color is set up front so it does not slide from the text color on elements that transition colors. */
   *, ::before, ::after {
-    outline-color: var(--color-green-700, #15803d);
+    outline-color: var(--focus);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-green-700, #15803d);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-surface-50);
+    color: var(--color-surface-800);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-stretch: 110%;
+    letter-spacing: -0.015em;
+  }
+
+  h1, h2 {
+    font-stretch: 122%;
+    letter-spacing: -0.02em;
   }
 }
 
-body {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: #ffffff;
-  color: var(--color-surface-800);
+/* A blue band: white text, and anything focused inside it is ringed in marigold. */
+.on-blue {
+  --focus: var(--color-marigold);
 }
 
-.font-display {
-  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+/* The barcode on a shipping label. Decoration only. */
+.barcode {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-surface-900) 0 2px, transparent 2px 5px,
+    var(--color-surface-900) 5px 9px, transparent 9px 11px,
+    var(--color-surface-900) 11px 12px, transparent 12px 16px
+  );
 }
 
 @keyframes slide-in {

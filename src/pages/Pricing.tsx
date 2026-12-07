@@ -7,64 +7,17 @@ import { useAuth } from "@/hooks/useAuth";
 import { useDocumentHead } from "@/hooks/useDocumentHead";
 import { trackEvent } from "@/lib/analytics";
 import { guarantee } from "@/lib/guarantee";
+import { pricingCopy } from "@/lib/pageCopy";
+import { PageBand } from "@/components/PageBand";
+import { bandTitle } from "@/components/ui/styles";
 
-const plans = [
-  {
-    name: "Free",
-    planId: null as PlanId | null,
-    price: "$0",
-    period: "forever",
-    description: "See exactly what's stopping your app from going live",
-    icon: Zap,
-    color: "text-surface-500",
-    features: [
-      "Check unlimited apps",
-      "See every problem explained in plain language",
-      "AI store page preview",
-      "Share your results with anyone",
-    ],
-    cta: "Check my app",
-    ctaVariant: "secondary" as const,
-    ctaTo: "/scan",
-  },
-  {
-    name: "Ship",
-    planId: "ship" as PlanId,
-    price: "$99",
-    period: "one-time",
-    description: "Everything you need to get your app live in the store",
-    icon: Rocket,
-    color: "text-green-400",
-    popular: true,
-    features: [
-      "Everything in Free",
-      "Auto-fix problems with one click",
-      "AI writes your full store page",
-      "Professional screenshot frames",
-      "Privacy policy created & hosted",
-      "We build & submit your app",
-      "Track your review status",
-    ],
-    cta: "Get Ship — $99",
-    ctaVariant: "primary" as const,
-  },
-  {
-    name: "Unlimited",
-    planId: "unlimited" as PlanId,
-    price: "$179",
-    period: "one-time",
-    description: "For people with more than one app to publish",
-    icon: InfinityIcon,
-    color: "text-surface-500",
-    features: [
-      "Everything in Ship",
-      "Unlimited apps — publish as many as you want",
-      "Priority support when you need help",
-    ],
-    cta: "Get Unlimited — $179",
-    ctaVariant: "secondary" as const,
-  },
+// How each plan in pricingCopy looks and what its button does, in the same order.
+const planLooks = [
+  { planId: null as PlanId | null, icon: Zap, color: "text-surface-500", cta: "Check my app", ctaVariant: "secondary" as const, ctaTo: "/scan" },
+  { planId: "ship" as PlanId, icon: Rocket, color: "text-primary-600", popular: true, cta: "Get Ship — $99", ctaVariant: "primary" as const },
+  { planId: "unlimited" as PlanId, icon: InfinityIcon, color: "text-surface-500", cta: "Get Unlimited — $179", ctaVariant: "secondary" as const },
 ];
+const plans = pricingCopy.plans.map((plan, i) => ({ ...plan, ...planLooks[i]! }));
 
 export const Pricing = () => {
   const { checkout, loading, error } = useStripe();
@@ -86,16 +39,17 @@ export const Pricing = () => {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
-      <div className="text-center max-w-2xl mx-auto mb-16">
-        <h1 className="text-3xl sm:text-4xl font-bold">
-          Pay once. Get your app live.
-        </h1>
-        <p className="mt-4 text-surface-500 text-lg">
-          No subscriptions. No monthly fees. Just a one-time payment.
-        </p>
-      </div>
+    <>
+    <PageBand width="max-w-5xl" className="pb-24 text-center">
+      <h1 className={bandTitle}>
+        {pricingCopy.headline}
+      </h1>
+      <p className="mt-4 text-lg">
+        {pricingCopy.intro}
+      </p>
+    </PageBand>
 
+    <div className="mx-auto -mt-12 max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24">
       {error && (
         <div className="max-w-md mx-auto mb-8 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-center">
           <p className="text-sm text-red-700">{error}</p>
@@ -106,10 +60,10 @@ export const Pricing = () => {
         {plans.map((plan) => (
           <Card
             key={plan.name}
-            className={`relative flex flex-col ${plan.popular ? "border-green-500/30 bg-green-500/5" : ""}`}
+            className={`relative flex flex-col shadow-xl shadow-surface-900/10 ${plan.popular ? "border-2 border-surface-900" : ""}`}
           >
             {plan.popular && (
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-green-700 px-3 py-0.5 text-xs font-semibold text-white">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-marigold px-3 py-0.5 text-xs font-bold text-surface-900">
                 Best for one app
               </div>
             )}
@@ -121,14 +75,14 @@ export const Pricing = () => {
             </div>
 
             <div className="mb-6">
-              <span className="text-4xl font-bold">{plan.price}</span>
+              <span className="font-display text-4xl font-black">{plan.price}</span>
               <span className="text-surface-500 text-sm ml-1">{plan.period}</span>
             </div>
 
             <ul className="space-y-3 mb-8 flex-1">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-2 text-sm text-surface-600">
-                  <Check className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
+                  <Check className="h-4 w-4 text-primary-600 mt-0.5 shrink-0" />
                   {feature}
                 </li>
               ))}
@@ -160,42 +114,33 @@ export const Pricing = () => {
 
       {/* What you need */}
       <div className="mt-14 max-w-3xl mx-auto rounded-2xl border border-surface-200 bg-white px-6 py-6">
-        <h2 className="text-base font-semibold text-surface-900">What you'll need for a paid plan</h2>
+        <h2 className="text-base font-semibold text-surface-900">{pricingCopy.needsTitle}</h2>
         <ul className="mt-4 space-y-3 text-sm text-surface-600">
-          <li className="flex items-start gap-2">
-            <Check className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
-            A Google Play developer account. Google charges a one-time $25 fee, paid to Google.
-          </li>
-          <li className="flex items-start gap-2">
-            <Check className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
-            Your app's code on GitHub, so we can build it. We only change your repository when you press Fix,
-            Make it Google Play ready or Build. File changes are normal commits you can review and undo in GitHub,
-            and a build adds your app's signing key to the repository's secrets.
-          </li>
-          <li className="flex items-start gap-2">
-            <Check className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
-            A Google service account that lets us upload to your Play Console. Settings walks you through it step by step.
-          </li>
+          {pricingCopy.needs.map((need) => (
+            <li key={need} className="flex items-start gap-2">
+              <Check className="h-4 w-4 text-primary-600 mt-0.5 shrink-0" />
+              {need}
+            </li>
+          ))}
         </ul>
         <p className="mt-4 text-sm text-surface-500">
-          We build and sign your app and upload it to Google Play's internal testing track. Google requires
-          developer accounts created as personal accounts after November 2023 to run a closed test with at
-          least 12 testers for 14 days before an app can be released publicly
-          {" "}(<a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer" className="underline hover:text-surface-700">Google's rules</a>).
+          {pricingCopy.uploadNote}
+          {" "}(<a href={pricingCopy.rulesUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-surface-700">Google's rules</a>).
         </p>
       </div>
 
       {/* Guarantee */}
-      <div className="mt-14 max-w-xl mx-auto rounded-2xl border border-green-200 bg-green-50 px-6 py-5 text-center">
-        <p className="text-sm font-semibold text-green-900">{guarantee.headline}</p>
-        <p className="text-sm text-green-700 mt-1">{guarantee.detail}</p>
+      <div className="mt-14 max-w-xl mx-auto rounded-xl bg-kraft px-6 py-5 text-center">
+        <p className="text-base font-bold text-surface-900">{guarantee.headline}</p>
+        <p className="text-sm text-surface-900 mt-1">{guarantee.detail}</p>
       </div>
 
       <div className="mt-8 text-center">
         <p className="text-surface-500 text-sm">
-          One-time payment. No subscriptions, no hidden fees.
+          {pricingCopy.footer}
         </p>
       </div>
     </div>
+    </>
   );
 };

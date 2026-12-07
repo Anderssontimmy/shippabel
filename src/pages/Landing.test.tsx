@@ -35,7 +35,29 @@ describe("landing page", () => {
     renderLanding();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     const hero = screen.getByRole("heading", { level: 1 }).parentElement!;
-    expect(within(hero).getByRole("button", { name: /Check now/ }).className).toContain("bg-green-700");
+    expect(within(hero).getByRole("button", { name: /Check now/ }).className).toContain("bg-marigold");
+  });
+
+  it("shows the app as a parcel addressed to both stores, and says it is an example", () => {
+    renderLanding();
+    const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
+    expect(within(hero).getByRole("img", { name: /A wrapped parcel/ })).toBeTruthy();
+    expect(within(hero).getByText("App Store and Google Play")).toBeTruthy();
+    expect(within(hero).getByText("Daily Habits is an example app, made up for this page.")).toBeTruthy();
+  });
+
+  it("names the AI tools people build their apps with", () => {
+    renderLanding();
+    const line = screen.getByText(/^Made for apps built with/).textContent;
+    for (const tool of ["ChatGPT", "Claude", "Google AI Studio", "Cursor", "Windsurf", "Antigravity", "Codex", "GitHub Copilot", "Lovable", "Bolt", "Rork", "Replit", "v0"]) {
+      expect(line).toContain(tool);
+    }
+  });
+
+  it("keeps the moving phone next to the three steps it acts out", async () => {
+    renderLanding();
+    const how = screen.getByRole("heading", { level: 2, name: "How it goes" }).closest("section")!;
+    expect(await within(how).findByTestId("phone")).toBeTruthy();
   });
 
   it("says in plain words that both stores are covered and that nothing technical is needed", () => {

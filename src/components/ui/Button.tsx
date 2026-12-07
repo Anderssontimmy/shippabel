@@ -10,9 +10,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-surface-900 text-white hover:bg-surface-800",
+    "bg-primary-600 text-white hover:bg-primary-700",
   secondary:
-    "bg-white text-surface-700 hover:bg-surface-50 border border-surface-200",
+    "bg-white text-surface-800 hover:bg-surface-100 border border-surface-300",
   ghost: "text-surface-500 hover:text-surface-900 hover:bg-surface-50",
 };
 
@@ -31,7 +31,7 @@ export const Button = ({
 }: ButtonProps) => {
   return (
     <button
-      className={`inline-flex items-center justify-center font-medium transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-bold transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
       {...props}
     >
       {children}

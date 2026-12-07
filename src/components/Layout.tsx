@@ -1,7 +1,9 @@
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
-import { Rocket, Menu, X, LogOut } from "lucide-react";
+import { Menu, X, LogOut } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { LogoMark } from "@/components/Logo";
+import { sunCta } from "@/components/ui/styles";
 
 // Linked from the footer of every page, so the guides people search for are one click from anywhere.
 const popularGuides = [
@@ -40,11 +42,11 @@ export const Layout = () => {
       >
         Skip to content
       </a>
-      <header className="fixed top-0 left-0 right-0 z-50 border-b border-surface-200/60 bg-white/80 backdrop-blur-xl">
+      <header className="on-blue fixed top-0 left-0 right-0 z-50 bg-primary-600 text-white">
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <Link to="/" className="flex items-center gap-2 py-2 font-semibold text-surface-900">
-            <Rocket className="h-5 w-5 text-surface-900" />
-            <span>Shippabel</span>
+          <Link to="/" className="flex items-center gap-2.5 py-2">
+            <LogoMark />
+            <span className="font-display text-xl font-black tracking-tight [font-stretch:122%]">Shippabel</span>
           </Link>
 
           {/* Desktop nav */}
@@ -53,10 +55,10 @@ export const Layout = () => {
               <Link
                 key={link.to}
                 to={link.to}
-                className={`py-2 text-sm transition-colors ${
+                className={`py-2 text-base transition-colors ${
                   location.pathname === link.to
-                    ? "text-surface-900 font-medium"
-                    : "text-surface-500 hover:text-surface-900"
+                    ? "font-bold underline decoration-marigold decoration-2 underline-offset-8"
+                    : "text-white/90 hover:text-white"
                 }`}
               >
                 {link.label}
@@ -65,7 +67,7 @@ export const Layout = () => {
             {user && (
               <button
                 onClick={handleSignOut}
-                className="flex items-center gap-1.5 py-2 text-sm text-surface-500 hover:text-surface-900 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 py-2 text-base text-white/90 hover:text-white transition-colors cursor-pointer"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Sign out
@@ -74,7 +76,7 @@ export const Layout = () => {
             {!user && (
               <Link
                 to="/scan"
-                className="rounded-lg border border-surface-300 bg-white px-4 py-2 text-sm font-medium text-surface-900 transition-colors hover:bg-surface-50"
+                className="rounded-lg bg-white px-4 py-2 text-base font-bold text-surface-900 transition-colors hover:bg-surface-100"
               >
                 Check your app
               </Link>
@@ -85,7 +87,7 @@ export const Layout = () => {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="sm:hidden -mr-3 p-3 cursor-pointer text-surface-500 hover:text-surface-900"
+            className="sm:hidden -mr-3 p-3 cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -93,13 +95,13 @@ export const Layout = () => {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div className="sm:hidden border-t border-surface-100 bg-white px-6 py-3 space-y-1">
+          <div className="sm:hidden border-t border-white/25 bg-primary-600 px-6 py-3 space-y-1">
             {navLinks.map((link) => (
               <Link
                 key={link.to}
                 to={link.to}
                 onClick={() => setMobileOpen(false)}
-                className="block py-3 text-sm text-surface-600 hover:text-surface-900"
+                className="block py-3 text-base"
               >
                 {link.label}
               </Link>
@@ -107,7 +109,7 @@ export const Layout = () => {
             {user && (
               <button
                 onClick={() => { handleSignOut(); setMobileOpen(false); }}
-                className="block py-3 text-sm text-surface-600 cursor-pointer"
+                className="block py-3 text-base cursor-pointer"
               >
                 Sign out
               </button>
@@ -116,7 +118,7 @@ export const Layout = () => {
               <Link
                 to="/scan"
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-lg bg-green-700 px-5 py-3 text-center text-sm font-medium text-white hover:bg-green-800"
+                className={`${sunCta} w-full py-3`}
               >
                 Check your app
               </Link>
@@ -129,29 +131,29 @@ export const Layout = () => {
         <Outlet />
       </main>
 
-      <footer className="border-t border-surface-200/60">
-        <div className="mx-auto max-w-6xl px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-surface-500">
-          <div className="flex items-center gap-2">
-            <Rocket className="h-4 w-4" />
-            <span>Shippabel</span>
+      <footer className="on-blue bg-primary-900 text-white/85">
+        <div className="mx-auto max-w-6xl px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+          <div className="flex items-center gap-2.5 text-white">
+            <LogoMark />
+            <span className="font-display text-base font-black [font-stretch:122%]">Shippabel</span>
           </div>
           <div className="flex flex-wrap justify-center gap-x-6">
-            <Link to="/blog" className="py-2 hover:text-surface-600 transition-colors">Guides</Link>
-            <Link to="/pricing" className="py-2 hover:text-surface-600 transition-colors">Pricing</Link>
-            <Link to="/privacy" className="py-2 hover:text-surface-600 transition-colors">Privacy</Link>
-            <a href="mailto:hello@shippabel.com" className="py-2 hover:text-surface-600 transition-colors">hello@shippabel.com</a>
+            <Link to="/blog" className="py-2 hover:text-white transition-colors">Guides</Link>
+            <Link to="/pricing" className="py-2 hover:text-white transition-colors">Pricing</Link>
+            <Link to="/privacy" className="py-2 hover:text-white transition-colors">Privacy</Link>
+            <a href="mailto:hello@shippabel.com" className="py-2 hover:text-white transition-colors">hello@shippabel.com</a>
           </div>
         </div>
-        <nav aria-label="Popular guides" className="mx-auto max-w-6xl px-6 pb-4 text-sm text-surface-500">
+        <nav aria-label="Popular guides" className="mx-auto max-w-6xl px-6 pb-4 text-sm">
           <ul className="flex flex-wrap justify-center gap-x-6 sm:justify-start">
             {popularGuides.map((guide) => (
               <li key={guide.slug}>
-                <Link to={`/blog/${guide.slug}`} className="inline-block py-1.5 hover:text-surface-600 transition-colors">{guide.label}</Link>
+                <Link to={`/blog/${guide.slug}`} className="inline-block py-1.5 hover:text-white transition-colors">{guide.label}</Link>
               </li>
             ))}
           </ul>
         </nav>
-        <p className="mx-auto max-w-6xl px-6 pb-8 text-center text-sm text-surface-500 sm:text-left">
+        <p className="mx-auto max-w-6xl px-6 pb-8 text-center text-sm text-white/75 sm:text-left">
           Shippabel is not affiliated with Apple or Google.
         </p>
       </footer>

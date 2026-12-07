@@ -44,7 +44,7 @@ export const BuyShipButton = ({ returnPath, children, className = "" }: BuyShipB
 
   return (
     <div>
-      <Button size="lg" onClick={start} disabled={loading} className={`gap-2 bg-green-700 hover:bg-green-800 text-white ${className}`}>
+      <Button size="lg" onClick={start} disabled={loading} className={`gap-2 ${className}`}>
         {loading && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
         {children}
       </Button>

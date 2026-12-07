@@ -325,7 +325,7 @@ export const ScreenshotEditor = () => {
             key={tab.id}
             onClick={() => setActiveTab(activeTab === tab.id ? null : tab.id)}
             className={`flex flex-col items-center gap-0.5 p-2 rounded-lg cursor-pointer transition-colors w-12 ${
-              activeTab === tab.id ? "bg-indigo-50 text-indigo-600" : "text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+              activeTab === tab.id ? "bg-primary-50 text-primary-600" : "text-gray-500 hover:bg-gray-100 hover:text-gray-700"
             }`}
           >
             <tab.icon className="h-4 w-4" />
@@ -352,7 +352,7 @@ export const ScreenshotEditor = () => {
                 {DEVICE_CONFIGS.map((d) => (
                   <button
                     key={d.model}
-                    className="border border-gray-200 rounded-lg p-2 hover:border-indigo-300 hover:bg-indigo-50/50 cursor-pointer transition-all flex flex-col items-center gap-1.5 active:scale-95"
+                    className="border border-gray-200 rounded-lg p-2 hover:border-primary-300 hover:bg-primary-50/50 cursor-pointer transition-all flex flex-col items-center gap-1.5 active:scale-95"
                     onClick={() => addDeviceToPage(0, d.model, 0, d.scale)}
                   >
                     <div className="h-16 w-12">
@@ -371,7 +371,7 @@ export const ScreenshotEditor = () => {
               <p className="text-xs text-gray-400 mb-3">Click to add to page</p>
               <button
                 onClick={() => addTextToPage(0)}
-                className="w-full border border-gray-200 rounded-lg px-4 py-3 text-left hover:border-indigo-300 hover:bg-indigo-50/50 cursor-pointer transition-colors"
+                className="w-full border border-gray-200 rounded-lg px-4 py-3 text-left hover:border-primary-300 hover:bg-primary-50/50 cursor-pointer transition-colors"
               >
                 <span className="text-sm font-semibold text-gray-700">Add a heading</span>
               </button>
@@ -392,7 +392,7 @@ export const ScreenshotEditor = () => {
                       // Apply to all pages
                       setPages((prev) => prev.map((p) => ({ ...p, bgColor: c })));
                     }}
-                    className="h-8 rounded-lg border border-gray-200 cursor-pointer hover:ring-2 hover:ring-indigo-300"
+                    className="h-8 rounded-lg border border-gray-200 cursor-pointer hover:ring-2 hover:ring-primary-300"
                     style={{ background: c }}
                   />
                 ))}
@@ -417,7 +417,7 @@ export const ScreenshotEditor = () => {
           {activeTab === "image" && (
             <div>
               <p className="text-xs text-gray-400 mb-3">Add images to your screenshots</p>
-              <button className="w-full border border-gray-200 rounded-lg px-4 py-8 text-center hover:border-indigo-300 cursor-pointer transition-colors">
+              <button className="w-full border border-gray-200 rounded-lg px-4 py-8 text-center hover:border-primary-300 cursor-pointer transition-colors">
                 <ImageIcon className="h-6 w-6 text-gray-300 mx-auto mb-2" />
                 <span className="text-xs text-gray-400">Upload image</span>
               </button>
@@ -493,7 +493,7 @@ export const ScreenshotEditor = () => {
                       };
                       input.click();
                     }}
-                    className="w-full text-xs bg-indigo-50 text-indigo-600 rounded-lg px-3 py-2 hover:bg-indigo-100 cursor-pointer font-medium"
+                    className="w-full text-xs bg-primary-50 text-primary-600 rounded-lg px-3 py-2 hover:bg-primary-100 cursor-pointer font-medium"
                   >
                     Change screenshot
                   </button>
@@ -535,7 +535,7 @@ export const ScreenshotEditor = () => {
             )}
             <button
               onClick={exportAll}
-              className="flex items-center gap-1.5 bg-indigo-600 text-white rounded-lg px-4 py-2 text-xs font-semibold hover:bg-indigo-500 cursor-pointer"
+              className="flex items-center gap-1.5 bg-primary-600 text-white rounded-lg px-4 py-2 text-xs font-semibold hover:bg-primary-500 cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" />
               Download
