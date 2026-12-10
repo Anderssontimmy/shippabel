@@ -4,6 +4,7 @@ import { blogPosts } from "./blog-data";
 import { guarantee } from "./guarantee";
 import { landingCopy } from "./landingCopy";
 import { pricingCopy, scanCopy } from "./pageCopy";
+import { popularGuides } from "./siteLinks";
 import { buildSitemap, prerenderPages, renderPage, withBrand, type PrerenderPage } from "./seo";
 
 const pages = prerenderPages();
@@ -167,6 +168,21 @@ describe("filling the page template", () => {
   it("marks a page noindex only when it says so", () => {
     expect(out(pages.find((p) => p.path === "/login")!)).toContain('<meta name="robots" content="noindex, follow"');
     expect(out(home)).toContain('<meta name="robots" content="index, follow"');
+  });
+
+  it("links every page to the public pages and popular guides its header and footer link to, so a crawler finds them all", () => {
+    const targets = ["/", "/scan", "/about", "/pricing", "/blog", "/privacy", ...popularGuides.map((g) => `/blog/${g.slug}`)];
+    for (const page of pages) {
+      const html = out(page);
+      for (const path of targets) expect(html, `${page.path} -> ${path}`).toContain(`<a href="https://shippabel.com${path}">`);
+    }
+  });
+
+  it("links each guide to the guides its page lists under More guides", () => {
+    for (const post of blogPosts) {
+      const page = pages.find((p) => p.path === `/blog/${post.slug}`)!;
+      for (const slug of post.related) expect(page.content, `${post.slug} -> ${slug}`).toContain(`<a href="https://shippabel.com/blog/${slug}">`);
+    }
   });
 });
 

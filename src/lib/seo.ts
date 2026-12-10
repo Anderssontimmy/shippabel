@@ -6,6 +6,7 @@ import { blogPosts, formatPostDate, type BlogPost } from "./blog-data";
 import { guarantee } from "./guarantee";
 import { landingCopy } from "./landingCopy";
 import { pricingCopy, scanCopy } from "./pageCopy";
+import { popularGuides } from "./siteLinks";
 
 export const SITE = "https://shippabel.com";
 export const SITE_NAME = "Shippabel";
@@ -153,9 +154,30 @@ const scanContent = () => `<h1>${escapeHtml(scanCopy.headline)}</h1>
 <p>${escapeHtml(scanCopy.storage)}</p>
 <p><a href="${SITE}/blog">Guides: how to publish your app</a></p>`;
 
-const postContent = (post: BlogPost) => `<article><h1>${escapeHtml(post.title)}</h1>
+const link = (path: string, label: string) => `<a href="${SITE}${path}">${escapeHtml(label)}</a>`;
+
+// the guides the page lists under "More guides" (src/pages/Blog.tsx)
+const relatedGuides = (post: BlogPost, posts: BlogPost[]) => {
+  const related = post.related.flatMap((slug) => posts.find((p) => p.slug === slug) ?? []);
+  if (related.length === 0) return "";
+  return `\n<h2>More guides</h2>\n<ul>${related.map((p) => `<li>${link(`/blog/${p.slug}`, p.title)}</li>`).join("")}</ul>`;
+};
+
+const postContent = (post: BlogPost, posts: BlogPost[]) => `<article><h1>${escapeHtml(post.title)}</h1>
 <p>Published <time datetime="${post.date}">${formatPostDate(post.date)}</time>. Updated <time datetime="${post.updated}">${formatPostDate(post.updated)}</time>.</p>
-${post.content}</article>`;
+${post.content}</article>${relatedGuides(post, posts)}`;
+
+// the links the header and footer draw on every page (src/components/Layout.tsx), so a crawler that reads only the
+// HTML still finds every public page
+const siteNav = `<nav aria-label="Site"><ul>${[
+  link("/", "Home"),
+  link("/scan", "Check my app"),
+  link("/about", "About"),
+  link("/pricing", "Pricing"),
+  link("/blog", "Guides"),
+  link("/privacy", "Privacy"),
+  ...popularGuides.map((g) => link(`/blog/${g.slug}`, g.label)),
+].map((a) => `<li>${a}</li>`).join("")}</ul></nav>`;
 
 export const prerenderPages = (posts: BlogPost[] = blogPosts): PrerenderPage[] => [
   {
@@ -236,7 +258,7 @@ export const prerenderPages = (posts: BlogPost[] = blogPosts): PrerenderPage[] =
     description: post.excerpt,
     canonical: `${SITE}/blog/${post.slug}`,
     type: "article",
-    content: postContent(post),
+    content: postContent(post, posts),
     jsonLd: [
       articleJsonLd(post),
       breadcrumbs([
@@ -276,13 +298,11 @@ export const renderPage = (template: string, page: PrerenderPage): string => {
   if (page.jsonLd.length > 0) {
     html = html.replace("</head>", `${page.jsonLd.map(jsonLdScript).join("\n")}\n</head>`);
   }
-  if (page.content) {
-    // hidden so the page does not flash before the app draws itself; crawlers still read it from the HTML
-    html = html.replace(
-      '<div id="root"></div>',
-      `<div id="root"></div>\n    <div id="prerender-content" style="display:none">${page.content}</div>`,
-    );
-  }
+  // hidden so the page does not flash before the app draws itself; crawlers still read it from the HTML
+  html = html.replace(
+    '<div id="root"></div>',
+    `<div id="root"></div>\n    <div id="prerender-content" style="display:none">${page.content ? `${page.content}\n` : ""}${siteNav}</div>`,
+  );
   return html;
 };
 
