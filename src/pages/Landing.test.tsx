@@ -8,7 +8,7 @@ import { Landing } from "./Landing";
 import { guarantee } from "@/lib/guarantee";
 
 // jsdom has no IntersectionObserver. This one lets a test say what the browser would report.
-type Entry = { isIntersecting: boolean; boundingClientRect: { top: number; bottom: number } };
+type Entry = { target?: Element; isIntersecting: boolean; boundingClientRect: { top: number; bottom: number } };
 const observers: { el: Element; callback: (entries: Entry[]) => void }[] = [];
 class FakeObserver {
   private callback: (entries: Entry[]) => void;
@@ -20,7 +20,12 @@ class FakeObserver {
 const report = (el: Element | null, entry: Entry) => {
   const matches = observers.filter((o) => o.el === el);
   expect(matches.length).toBeGreaterThan(0);
-  act(() => matches.forEach((o) => o.callback([entry])));
+  act(() => matches.forEach((o) => o.callback([{ target: el!, ...entry }])));
+};
+const scrollToParcel = () => {
+  const example = screen.getByRole("img", { name: /An example: an app is checked, fixed, sent to both stores and goes live/ });
+  report(example.querySelector(".parcel-content + .parcel-box"), { isIntersecting: true, boundingClientRect: { top: 0, bottom: 0 } });
+  return example;
 };
 
 const renderLanding = () => render(<MemoryRouter><Landing /></MemoryRouter>);
@@ -56,6 +61,7 @@ describe("landing page", () => {
 
   it("keeps the moving phone next to the three steps it acts out", async () => {
     renderLanding();
+    scrollToParcel();
     const how = screen.getByRole("heading", { level: 2, name: "How it goes" }).closest("section")!;
     expect(await within(how).findByTestId("phone")).toBeTruthy();
   });
@@ -73,11 +79,11 @@ describe("landing page", () => {
     expect(screen.getByText(/No link\? Choose .upload a zip file. instead/)).toBeTruthy();
   });
 
-  it("shows the moving phone with a made-up app, and says it is an example", async () => {
+  it("opens the parcel when it comes into view, and out comes the moving phone with a made-up app", async () => {
     renderLanding();
-    expect(await screen.findByTestId("phone")).toBeTruthy();
-    const example = screen.getByRole("img", { name: /An example: an app is checked, fixed, sent to both stores and goes live/ });
-    expect(within(example).getByTestId("phone")).toBeTruthy();
+    expect(screen.queryByTestId("phone")).toBeNull();
+    const example = scrollToParcel();
+    expect(await within(example).findByTestId("phone")).toBeTruthy();
     expect(screen.getByText("An example app, made up for this page.")).toBeTruthy();
   });
 

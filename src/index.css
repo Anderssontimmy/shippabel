@@ -162,3 +162,237 @@ html {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* The parcel that opens on the front page (OpeningParcel.tsx). --w, --h and --d are the box's width, height and depth. */
+.parcel-stage {
+  --w: 19rem;
+  --h: 12.5rem;
+  --d: 9rem;
+  --card: var(--color-kraft);
+  --card-side: color-mix(in oklab, var(--color-kraft), var(--color-surface-900) 12%);
+  --card-inside: color-mix(in oklab, var(--color-kraft), var(--color-surface-900) 38%);
+  --tape: color-mix(in oklab, var(--color-kraft), white 45%);
+  position: relative;
+  width: var(--w);
+}
+
+@media (width >= 40rem) {
+  .parcel-stage {
+    --w: 22rem;
+    --h: 14rem;
+    --d: 10rem;
+  }
+}
+
+/* the shadow it stands in */
+.parcel-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto -6% -1.4rem;
+  z-index: -1;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(20 28 60 / 0.42), transparent);
+}
+
+/* Nothing shows below the bottom of the box, so the content can wait inside it. */
+.parcel-clip {
+  position: relative;
+  overflow-x: visible;
+  overflow-y: clip;
+  padding-bottom: calc(var(--h) - 4.5rem);
+}
+
+.parcel-content {
+  position: relative;
+  display: grid;
+  height: 33rem;
+  place-items: end center;
+  transform: translateY(calc(100% + 1rem));
+}
+
+@media (width >= 40rem) {
+  .parcel-content {
+    height: 38rem;
+  }
+}
+
+.parcel-box {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--h);
+  perspective: 60rem;
+  perspective-origin: 50% -70%;
+  pointer-events: none;
+}
+
+.parcel-box > span {
+  position: absolute;
+  display: block;
+}
+
+.parcel-front,
+.parcel-back {
+  inset: 0;
+}
+
+.parcel-front {
+  background: linear-gradient(100deg, rgb(255 255 255 / 0.16), transparent 45%), var(--card);
+}
+
+.parcel-back {
+  background: var(--card-inside);
+  transform: translateZ(calc(-1 * var(--d)));
+}
+
+.parcel-side {
+  top: 0;
+  width: var(--d);
+  height: 100%;
+  background: var(--card-inside);
+}
+
+.parcel-left {
+  left: 0;
+  transform-origin: left;
+  transform: rotateY(90deg);
+}
+
+.parcel-right {
+  right: 0;
+  transform-origin: right;
+  transform: rotateY(-90deg);
+}
+
+/* Shut, a flap lies flat over the opening. */
+.parcel-flap {
+  bottom: 100%;
+  background: var(--card-side);
+  transform: var(--shut);
+}
+
+.parcel-flap-front,
+.parcel-flap-back {
+  inset-inline: 0;
+  height: calc(var(--d) / 2);
+  transform-origin: bottom;
+}
+
+.parcel-flap-front {
+  --shut: rotateX(90deg);
+  --open: rotateX(-140deg);
+}
+
+.parcel-flap-back {
+  --shut: translateZ(calc(-1 * var(--d))) rotateX(-90deg);
+  --open: translateZ(calc(-1 * var(--d))) rotateX(28deg);
+}
+
+.parcel-flap-left,
+.parcel-flap-right {
+  width: var(--d);
+  height: calc(var(--w) * 0.3);
+  transform-origin: bottom left;
+}
+
+.parcel-flap-left {
+  left: 0;
+  --shut: rotateY(90deg) rotateX(-90deg);
+  --open: rotateY(90deg) rotateX(28deg);
+}
+
+.parcel-flap-right {
+  left: 100%;
+  --shut: rotateY(90deg) rotateX(90deg);
+  --open: rotateY(90deg) rotateX(-28deg);
+}
+
+/* the tape over the lid, cut where the two big flaps meet */
+.parcel-front::before,
+.parcel-flap-front::before,
+.parcel-flap-back::before {
+  content: "";
+  position: absolute;
+  inset: 0 43%;
+  background: var(--tape);
+}
+
+.parcel-front::before {
+  bottom: auto;
+  height: 1.6rem;
+}
+
+.parcel-stage[data-open="true"] .parcel-flap {
+  transform: var(--open);
+}
+
+.parcel-stage[data-open="true"] .parcel-content {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .parcel-flap {
+    transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 0.35s;
+  }
+
+  .parcel-flap-left,
+  .parcel-flap-right {
+    transition-delay: 0.6s;
+  }
+
+  .parcel-content {
+    transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s;
+  }
+}
+
+.parcel-label {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.1rem 0.6rem;
+  width: 66%;
+  translate: -50%;
+  background: var(--color-white);
+  padding: 0.6rem 0.75rem;
+  color: var(--color-surface-900);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.parcel-label small {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--color-surface-600);
+}
+
+/* The three steps are stamped as they come into view, and the tracking line runs down to the next one. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .postmark {
+      animation: postmark-stamp cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 22%;
+    }
+
+    .tracking-line {
+      animation: tracking-run linear both;
+      animation-timeline: view();
+      animation-range: cover 18% cover 45%;
+    }
+  }
+}
+
+@keyframes postmark-stamp {
+  from { opacity: 0; scale: 1.7; rotate: -24deg; }
+}
+
+@keyframes tracking-run {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
