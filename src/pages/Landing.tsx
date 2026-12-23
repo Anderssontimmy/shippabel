@@ -3,6 +3,7 @@ import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { lazy, Suspense, useEffect, useState, useRef, type ReactNode, type RefObject } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import parcelPhoto from "@/assets/parcel.webp";
+import { OpeningParcel } from "@/components/OpeningParcel";
 import { ScanField } from "@/components/ScanField";
 import { primaryCta, sunCta } from "@/components/ui/styles";
 import { trackEvent } from "@/lib/analytics";
@@ -108,13 +109,14 @@ const ExamplePhone = () => (
     <div
       role="img"
       aria-label="An example: an app is checked, fixed, sent to both stores and goes live."
-      className="flex min-h-[560px] items-center justify-center"
     >
-      <Suspense fallback={null}>
-        <PlayPhone />
-      </Suspense>
+      <OpeningParcel>
+        <Suspense fallback={null}>
+          <PlayPhone />
+        </Suspense>
+      </OpeningParcel>
     </div>
-    <p className="mt-2 text-center text-sm text-surface-600">An example app, made up for this page.</p>
+    <p className="mt-8 text-center text-sm text-surface-600">An example app, made up for this page.</p>
   </div>
 );
 
@@ -178,7 +180,7 @@ export const Landing = () => {
       </section>
 
       {/* How it goes: three postmarks on one tracking line */}
-      <section id="how-it-works" className="py-20 md:py-28">
+      <section id="how-it-works" className="overflow-x-clip py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
           <FadeIn>
             <h2 className={h2}>How it goes</h2>
@@ -189,12 +191,12 @@ export const Landing = () => {
                   {i < steps.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-1.5 left-[26px] top-[68px] w-1 bg-[repeating-linear-gradient(180deg,var(--color-primary-600)_0_11px,transparent_11px_19px)] sm:left-[33px] sm:top-[82px]"
+                      className="tracking-line absolute bottom-1.5 left-[26px] top-[68px] w-1 bg-[repeating-linear-gradient(180deg,var(--color-primary-600)_0_11px,transparent_11px_19px)] sm:left-[33px] sm:top-[82px]"
                     />
                   )}
                   <span
                     aria-hidden="true"
-                    className="font-display grid h-14 w-14 shrink-0 place-items-center rounded-full border-3 border-primary-600 text-2xl font-black text-primary-600 outline-2 outline-offset-4 outline-primary-600 outline-dashed [font-stretch:122%] sm:h-[70px] sm:w-[70px] sm:text-3xl"
+                    className="postmark font-display grid h-14 w-14 shrink-0 place-items-center rounded-full border-3 border-primary-600 text-2xl font-black text-primary-600 outline-2 outline-offset-4 outline-primary-600 outline-dashed [font-stretch:122%] sm:h-[70px] sm:w-[70px] sm:text-3xl"
                   >
                     {i + 1}
                   </span>
