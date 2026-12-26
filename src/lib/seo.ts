@@ -274,6 +274,22 @@ export const prerenderPages = (posts: BlogPost[] = blogPosts): PrerenderPage[] =
 // The page's own HTML: the app's index.html with this page's head and content filled in
 // ---------------------------------------------------------------------------
 
+// Written to dist/404.html, which the host sends with status 404 for every address that is neither a file nor one of the
+// app's own routes (the rewrites in vercel.json). It has no address of its own, so renderNotFound drops the canonical link.
+const notFoundPage: PrerenderPage = {
+  path: "/404",
+  title: withBrand("Page not found"),
+  description: "This page doesn't exist or has been moved.",
+  canonical: `${SITE}/`,
+  noindex: true,
+  content: `<h1>Page not found</h1>
+<p>The page you're looking for doesn't exist or has been moved.</p>`,
+  jsonLd: [],
+};
+
+export const renderNotFound = (template: string): string =>
+  renderPage(template, notFoundPage).replace(/\s*<link rel="canonical"[^>]*>/, "");
+
 // JSON inside a <script> must not be able to close it
 const jsonLdScript = (data: object) =>
   `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;

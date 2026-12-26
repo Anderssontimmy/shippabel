@@ -5,7 +5,7 @@ import { guarantee } from "./guarantee";
 import { landingCopy } from "./landingCopy";
 import { pricingCopy, scanCopy } from "./pageCopy";
 import { popularGuides } from "./siteLinks";
-import { buildSitemap, prerenderPages, renderPage, withBrand, type PrerenderPage } from "./seo";
+import { buildSitemap, prerenderPages, renderNotFound, renderPage, withBrand, type PrerenderPage } from "./seo";
 
 const pages = prerenderPages();
 const escaped = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -168,6 +168,13 @@ describe("filling the page template", () => {
   it("marks a page noindex only when it says so", () => {
     expect(out(pages.find((p) => p.path === "/login")!)).toContain('<meta name="robots" content="noindex, follow"');
     expect(out(home)).toContain('<meta name="robots" content="index, follow"');
+  });
+
+  it("gives the 404 page a noindex, its own title and no canonical address", () => {
+    const html = renderNotFound(template);
+    expect(html).toContain("<title>Page not found | Shippabel</title>");
+    expect(html).toContain('<meta name="robots" content="noindex, follow"');
+    expect(html).not.toContain('rel="canonical"');
   });
 
   it("links every page to the public pages and popular guides its header and footer link to, so a crawler finds them all", () => {
