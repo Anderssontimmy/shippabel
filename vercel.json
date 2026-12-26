@@ -17,7 +17,7 @@
     { "source": "/og-image.svg", "destination": "/og-image.png", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/((?!assets/|version\\.json$).*)", "destination": "/index.html" }
+    { "source": "/(dashboard|settings|admin|scan/[^/]+|app/[^/]+/(?:listing|screenshots|submit|status))", "destination": "/index.html" }
   ],
   "headers": [
     {
