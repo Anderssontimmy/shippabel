@@ -29,7 +29,7 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
-      "source": "/((?!(?:assets|blog|scan|pricing|about|login|privacy|dashboard|settings|admin|app|mockups|\\.well-known)(?:/|$)|(?:version\\.json|favicon\\.svg|og-image\\.png|og-image\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt)$|$).*)",
+      "source": "/((?!(?:assets|answers|blog|scan|pricing|about|login|privacy|dashboard|settings|admin|app|mockups|\\.well-known)(?:/|$)|(?:version\\.json|favicon\\.svg|og-image\\.png|og-image\\.svg|robots\\.txt|sitemap\\.xml|sitemap-alla\\.xml|llms\\.txt)$|$).*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
@@ -62,6 +62,12 @@
     },
     {
       "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=3600, stale-while-revalidate=3600" }
+      ]
+    },
+    {
+      "source": "/sitemap-alla.xml",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=3600, stale-while-revalidate=3600" }
       ]

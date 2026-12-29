@@ -35,7 +35,8 @@ describe("which addresses search engines are told to leave out", () => {
   it("never leaves out a page, a guide or a file search engines need", () => {
     const wanted = [
       "/", "/pricing", "/about", "/privacy", "/blog", "/blog/google-play-12-testers-rule", "/scan",
-      "/assets/index-abc123.js", "/mockups/phone.png", "/robots.txt", "/sitemap.xml", "/llms.txt",
+      "/assets/index-abc123.js", "/mockups/phone.png", "/robots.txt", "/sitemap.xml", "/sitemap-alla.xml", "/llms.txt",
+      "/answers", "/answers/api-keys-in-my-app",
       "/og-image.png", "/favicon.svg", "/version.json", "/.well-known/ai-plugin.json",
     ];
     for (const path of wanted) expect(noindexed(path), path).toBe(false);
@@ -71,6 +72,6 @@ describe("how long the files search engines and AI crawlers re-read may be cache
   };
 
   it("keeps the sitemap, robots.txt and llms.txt in the CDN for an hour at most, so a change reaches them the same day", () => {
-    for (const file of ["/sitemap.xml", "/robots.txt", "/llms.txt"]) expect(ttl(file), file).toBeLessThanOrEqual(3600);
+    for (const file of ["/sitemap.xml", "/sitemap-alla.xml", "/robots.txt", "/llms.txt"]) expect(ttl(file), file).toBeLessThanOrEqual(3600);
   });
 });
