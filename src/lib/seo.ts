@@ -33,7 +33,7 @@ export interface PrerenderPage {
   jsonLd: object[];
 }
 
-const escapeHtml = (text: string) =>
+export const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // ---------------------------------------------------------------------------
@@ -85,7 +85,7 @@ const faqPage = (faqs: { q: string; a: string }[]) => ({
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 });
 
-const breadcrumbs = (trail: { name: string; url: string }[]) => ({
+export const breadcrumbs = (trail: { name: string; url: string }[]) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: trail.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: item.url })),
@@ -176,6 +176,7 @@ const siteNav = `<nav aria-label="Site"><ul>${[
   link("/pricing", "Pricing"),
   link("/blog", "Guides"),
   link("/privacy", "Privacy"),
+  link("/answers", "Answers"),
   ...popularGuides.map((g) => link(`/blog/${g.slug}`, g.label)),
 ].map((a) => `<li>${a}</li>`).join("")}</ul></nav>`;
 

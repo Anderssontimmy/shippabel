@@ -132,6 +132,8 @@ export const Layout = () => {
           <div className="flex flex-wrap justify-center gap-x-6">
             <Link to="/blog" className="py-2 hover:text-white transition-colors">Guides</Link>
             <Link to="/pricing" className="py-2 hover:text-white transition-colors">Pricing</Link>
+            {/* finished HTML pages outside the app (src/lib/answers.ts), so an ordinary link */}
+            <a href="/answers" className="py-2 hover:text-white transition-colors">Answers</a>
             <Link to="/privacy" className="py-2 hover:text-white transition-colors">Privacy</Link>
             <a href="mailto:hello@shippabel.com" className="py-2 hover:text-white transition-colors">hello@shippabel.com</a>
           </div>
