@@ -65,7 +65,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-long-does-google-play-review-take",
-    title: "How long does Google Play app review take? (2026)",
+    title: "How long does Google Play app review take? (2027)",
     excerpt: "Plan for up to seven days, and longer in exceptional cases. What Google says, how to see your status, and what to do if your app is rejected.",
     category: "Google Play",
     readTime: "5 min read",
@@ -459,7 +459,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-much-does-it-cost-to-publish-an-app",
-    title: "How much does it cost to publish an app? (2026)",
+    title: "How much does it cost to publish an app? (2027)",
     excerpt: "Google Play costs $25 once and the App Store $99 a year. The full list of what you pay, what is free, and what to budget for. Updated November 2026.",
     category: "Costs",
     readTime: "5 min read",
@@ -519,7 +519,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "google-play-developer-account-setup",
-    title: "How to create a Google Play developer account in 2026",
+    title: "How to create a Google Play developer account in 2027",
     excerpt: "Step by step: sign up for Play Console, pay the $25 fee, verify your identity, and choose between a personal and an organization account.",
     category: "Google Play",
     readTime: "5 min read",
@@ -781,7 +781,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "publish-cursor-app-to-google-play",
-    title: "How to publish your Cursor app to Google Play (2026 guide)",
+    title: "How to publish your Cursor app to Google Play (2027 guide)",
     excerpt: "Cursor can build many kinds of app. Find out which kind you have, what it needs before Google Play takes it, and what happens after the upload.",
     category: "Guide",
     readTime: "5 min read",
@@ -884,7 +884,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "google-play-screenshots-guide",
-    title: "Google Play screenshots: sizes and rules (2026)",
+    title: "Google Play screenshots: sizes and rules (2027)",
     excerpt: "The exact sizes and rules for screenshots, the feature graphic and the icon on Google Play, and what Google recommends you leave out.",
     category: "Design",
     readTime: "4 min read",
